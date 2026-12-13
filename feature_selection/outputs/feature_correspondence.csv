@@ -1,0 +1,11 @@
+dimension,argus,cic
+duration,Dur,flow_duration
+fwd_pkts,SrcPkts,tot_fwd_pkts
+bwd_pkts,DstPkts,tot_bwd_pkts
+fwd_bytes,SrcBytes,totlen_fwd_pkts
+bwd_bytes,DstBytes,totlen_bwd_pkts
+fwd_mean_size,sMeanPktSz,fwd_pkt_len_mean
+bwd_mean_size,dMeanPktSz,bwd_pkt_len_mean
+pkt_rate,Rate,flow_pkts_s
+byte_rate,Load,flow_byts_s
+fwd_pkt_rate,SrcRate,fwd_pkts_s

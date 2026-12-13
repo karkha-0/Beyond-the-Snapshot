@@ -1,0 +1,15 @@
+reference,tau,n_behavioral,corroborated_kept,dropped
+5G-NIDD,0.005,32,True,
+5G-NIDD,0.01,32,True,
+5G-NIDD,0.02,32,True,
+5G-NIDD,0.05,32,True,
+5G-NIDD,0.1,28,True,ECO FIN INT icmp
+5G-NIDD,0.2,25,True,CON REQ RST
+5G-NIDD,0.3,24,True,DstRate
+DTL,0.005,66,True,
+DTL,0.01,66,True,
+DTL,0.02,66,True,
+DTL,0.05,59,True,bwd_psh_flags bwd_urg_flags cwr_flag_count ece_flag_cnt psh_flag_cnt rst_flag_cnt urg_flag_cnt
+DTL,0.1,56,True,active_min active_std fin_flag_cnt
+DTL,0.2,51,True,ack_flag_cnt active_max active_mean down_up_ratio syn_flag_cnt
+DTL,0.3,37,True,bwd_iat_max bwd_iat_mean bwd_iat_min bwd_iat_std bwd_iat_tot bwd_pkt_len_std flow_iat_std fwd_iat_std fwd_pkt_len_std idle_std pkt_len_std pkt_len_var subflow_bwd_pkts tot_bwd_pkts

@@ -1,0 +1,527 @@
+{
+ "scenario": "DDoS-Combined-Faithful-v3-2-Coverage",
+ "n_ues": 65,
+ "ue_ip": "10.14.0.(6+ue)",
+ "ues": [
+  {
+   "ue": 0,
+   "domain": "5gnidd",
+   "label": "dns_flood",
+   "profile": "5gnidd_udpflood_dns",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_udpflood_dns.json"
+  },
+  {
+   "ue": 1,
+   "domain": "5gnidd",
+   "label": "ntp_flood",
+   "profile": "5gnidd_udpflood_ntp",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_udpflood_ntp.json"
+  },
+  {
+   "ue": 2,
+   "domain": "5gnidd",
+   "label": "http_flood",
+   "profile": "5gnidd_httpflood_download",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_httpflood.json"
+  },
+  {
+   "ue": 3,
+   "domain": "5gnidd",
+   "label": "http_flood",
+   "profile": "5gnidd_httpflood_quick",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_httpflood_quick.json"
+  },
+  {
+   "ue": 4,
+   "domain": "5gnidd",
+   "label": "slow_rate",
+   "profile": "5gnidd_slowrate",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_slowrate.json"
+  },
+  {
+   "ue": 5,
+   "domain": "5gnidd",
+   "label": "slow_rate",
+   "profile": "5gnidd_slowrate",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_slowrate.json"
+  },
+  {
+   "ue": 6,
+   "domain": "5gnidd",
+   "label": "slow_rate",
+   "profile": "5gnidd_slowrate",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_slowrate.json"
+  },
+  {
+   "ue": 7,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 8,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 9,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 10,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 11,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 12,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 13,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 14,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 15,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 16,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 17,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 18,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 19,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 20,
+   "domain": "5gnidd",
+   "label": "tcp_syn_flood",
+   "profile": "5gnidd_synflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_synflood.json + 5gnidd_attack_synflood_silent.json"
+  },
+  {
+   "ue": 21,
+   "domain": "5gnidd",
+   "label": "icmp_flood",
+   "profile": "5gnidd_icmpflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_icmpflood.json"
+  },
+  {
+   "ue": 22,
+   "domain": "5gnidd",
+   "label": "icmp_flood",
+   "profile": "5gnidd_icmpflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_icmpflood.json"
+  },
+  {
+   "ue": 23,
+   "domain": "5gnidd",
+   "label": "icmp_flood",
+   "profile": "5gnidd_icmpflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_icmpflood.json"
+  },
+  {
+   "ue": 24,
+   "domain": "5gnidd",
+   "label": "icmp_flood",
+   "profile": "5gnidd_icmpflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_icmpflood.json"
+  },
+  {
+   "ue": 25,
+   "domain": "5gnidd",
+   "label": "icmp_flood",
+   "profile": "5gnidd_icmpflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_icmpflood.json"
+  },
+  {
+   "ue": 26,
+   "domain": "5gnidd",
+   "label": "icmp_flood",
+   "profile": "5gnidd_icmpflood",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_icmpflood.json"
+  },
+  {
+   "ue": 27,
+   "domain": "5gnidd",
+   "label": "benign",
+   "profile": "5gnidd_benign_iot",
+   "shape": "core",
+   "profile_file": "5gnidd_benign_iot.json"
+  },
+  {
+   "ue": 28,
+   "domain": "5gnidd",
+   "label": "benign",
+   "profile": "5gnidd_benign_iot",
+   "shape": "core",
+   "profile_file": "5gnidd_benign_iot.json"
+  },
+  {
+   "ue": 29,
+   "domain": "5gnidd",
+   "label": "benign",
+   "profile": "5gnidd_benign_iot",
+   "shape": "core",
+   "profile_file": "5gnidd_benign_iot.json"
+  },
+  {
+   "ue": 30,
+   "domain": "5gnidd",
+   "label": "benign",
+   "profile": "5gnidd_benign_iot",
+   "shape": "core",
+   "profile_file": "5gnidd_benign_iot.json"
+  },
+  {
+   "ue": 31,
+   "domain": "5gnidd",
+   "label": "benign",
+   "profile": "5gnidd_benign_iot",
+   "shape": "core",
+   "profile_file": "5gnidd_benign_iot.json"
+  },
+  {
+   "ue": 32,
+   "domain": "5gnidd",
+   "label": "benign",
+   "profile": "5gnidd_benign_iot",
+   "shape": "core",
+   "profile_file": "5gnidd_benign_iot.json"
+  },
+  {
+   "ue": 33,
+   "domain": "5gnidd",
+   "label": "benign",
+   "profile": "5gnidd_benign_iot",
+   "shape": "core",
+   "profile_file": "5gnidd_benign_iot.json"
+  },
+  {
+   "ue": 34,
+   "domain": "5gnidd",
+   "label": "benign",
+   "profile": "5gnidd_benign_iot",
+   "shape": "core",
+   "profile_file": "5gnidd_benign_iot.json"
+  },
+  {
+   "ue": 35,
+   "domain": "5gnidd",
+   "label": "benign",
+   "profile": "5gnidd_benign_iot",
+   "shape": "core",
+   "profile_file": "5gnidd_benign_iot.json"
+  },
+  {
+   "ue": 36,
+   "domain": "dtl",
+   "label": "tcp_flood",
+   "profile": "dtl_tcp_syn_flood",
+   "shape": "core",
+   "profile_file": "dtl_attack_synflood.json"
+  },
+  {
+   "ue": 37,
+   "domain": "dtl",
+   "label": "tcp_flood",
+   "profile": "dtl_tcp_ack_flood",
+   "shape": "core",
+   "profile_file": "dtl_attack_ackflood.json"
+  },
+  {
+   "ue": 38,
+   "domain": "dtl",
+   "label": "tcp_flood",
+   "profile": "dtl_tcp_fin_flood",
+   "shape": "core",
+   "profile_file": "dtl_attack_finflood.json"
+  },
+  {
+   "ue": 39,
+   "domain": "dtl",
+   "label": "tcp_flood",
+   "profile": "dtl_tcp_push_flood",
+   "shape": "core",
+   "profile_file": "dtl_attack_pushflood.json"
+  },
+  {
+   "ue": 40,
+   "domain": "dtl",
+   "label": "tcp_flood",
+   "profile": "dtl_tcp_rst_flood",
+   "shape": "core",
+   "profile_file": "dtl_attack_rstflood.json"
+  },
+  {
+   "ue": 41,
+   "domain": "dtl",
+   "label": "tcp_flood",
+   "profile": "dtl_tcp_urg_flood",
+   "shape": "core",
+   "profile_file": "dtl_attack_urgflood.json"
+  },
+  {
+   "ue": 42,
+   "domain": "dtl",
+   "label": "tcp_flood",
+   "profile": "dtl_tcp_xmas_flood",
+   "shape": "core",
+   "profile_file": "dtl_attack_xmasflood.json"
+  },
+  {
+   "ue": 43,
+   "domain": "dtl",
+   "label": "tcp_flood",
+   "profile": "dtl_tcp_ymas_flood",
+   "shape": "core",
+   "profile_file": "dtl_attack_ymasflood.json"
+  },
+  {
+   "ue": 44,
+   "domain": "dtl",
+   "label": "udp_flood",
+   "profile": "dtl_udpflood_ntp",
+   "shape": "core",
+   "profile_file": "dtl_attack_udpflood_ntp.json"
+  },
+  {
+   "ue": 45,
+   "domain": "dtl",
+   "label": "benign",
+   "profile": "dtl_benign_web",
+   "shape": "core",
+   "profile_file": "dtl_benign.json"
+  },
+  {
+   "ue": 46,
+   "domain": "dtl",
+   "label": "benign",
+   "profile": "dtl_benign_web",
+   "shape": "core",
+   "profile_file": "dtl_benign.json"
+  },
+  {
+   "ue": 47,
+   "domain": "dtl",
+   "label": "benign",
+   "profile": "dtl_benign_web",
+   "shape": "core",
+   "profile_file": "dtl_benign.json"
+  },
+  {
+   "ue": 48,
+   "domain": "dtl",
+   "label": "benign",
+   "profile": "dtl_benign_web",
+   "shape": "core",
+   "profile_file": "dtl_benign.json"
+  },
+  {
+   "ue": 49,
+   "domain": "dtl",
+   "label": "benign",
+   "profile": "dtl_benign_web",
+   "shape": "core",
+   "profile_file": "dtl_benign.json"
+  },
+  {
+   "ue": 50,
+   "domain": "dtl",
+   "label": "benign",
+   "profile": "dtl_benign_web",
+   "shape": "core",
+   "profile_file": "dtl_benign.json"
+  },
+  {
+   "ue": 51,
+   "domain": "dtl",
+   "label": "benign",
+   "profile": "dtl_benign_web",
+   "shape": "core",
+   "profile_file": "dtl_benign.json"
+  },
+  {
+   "ue": 52,
+   "domain": "dtl",
+   "label": "benign",
+   "profile": "dtl_benign_web",
+   "shape": "core",
+   "profile_file": "dtl_benign.json"
+  },
+  {
+   "ue": 53,
+   "domain": "dtl",
+   "label": "benign",
+   "profile": "dtl_benign_quic",
+   "shape": "core",
+   "profile_file": "dtl_benign_quic.json"
+  },
+  {
+   "ue": 54,
+   "domain": "dtl",
+   "label": "benign",
+   "profile": "dtl_benign_quic",
+   "shape": "core",
+   "profile_file": "dtl_benign_quic.json"
+  },
+  {
+   "ue": 55,
+   "domain": "coverage",
+   "label": "udp_flood",
+   "profile": "var_udp_size_lo_none_fast",
+   "shape": "variant",
+   "profile_file": "var_udp_size_lo_none_fast.json"
+  },
+  {
+   "ue": 56,
+   "domain": "coverage",
+   "label": "udp_flood",
+   "profile": "var_udp_size_mid_none_fast",
+   "shape": "variant",
+   "profile_file": "var_udp_size_mid_none_fast.json"
+  },
+  {
+   "ue": 57,
+   "domain": "coverage",
+   "label": "udp_flood",
+   "profile": "var_udp_size_hi_none_fast",
+   "shape": "variant",
+   "profile_file": "var_udp_size_hi_none_fast.json"
+  },
+  {
+   "ue": 58,
+   "domain": "coverage",
+   "label": "udp_flood",
+   "profile": "var_udp_large_none_slow",
+   "shape": "variant",
+   "profile_file": "var_udp_large_none_slow.json"
+  },
+  {
+   "ue": 59,
+   "domain": "coverage",
+   "label": "udp_flood",
+   "profile": "var_udp_small_none_slow",
+   "shape": "variant",
+   "profile_file": "var_udp_small_none_slow.json"
+  },
+  {
+   "ue": 60,
+   "domain": "coverage",
+   "label": "tcp_flood",
+   "profile": "var_tcp_large_1to2_none",
+   "shape": "variant",
+   "profile_file": "var_tcp_large_1to2_none.json"
+  },
+  {
+   "ue": 61,
+   "domain": "coverage",
+   "label": "tcp_flood",
+   "profile": "var_tcp_large_3to5_none",
+   "shape": "variant",
+   "profile_file": "var_tcp_large_3to5_none.json"
+  },
+  {
+   "ue": 62,
+   "domain": "5gnidd",
+   "label": "slow_rate",
+   "profile": "5gnidd_slowrate",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_slowrate.json"
+  },
+  {
+   "ue": 63,
+   "domain": "5gnidd",
+   "label": "slow_rate",
+   "profile": "5gnidd_slowrate",
+   "shape": "core",
+   "profile_file": "5gnidd_attack_slowrate.json"
+  },
+  {
+   "ue": 64,
+   "domain": "coverage",
+   "label": "tcp_flood",
+   "profile": "var_tcp_zero_1to2_none",
+   "shape": "variant",
+   "profile_file": "var_tcp_zero_1to2_none.json"
+  }
+ ]
+}

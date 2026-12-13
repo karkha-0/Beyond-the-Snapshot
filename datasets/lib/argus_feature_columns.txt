@@ -1,0 +1,91 @@
+ *        
+ *    V   
+ *    f   
+ e        
+ e    f   
+ e &      
+ e *      
+ e d      
+ e g      
+ e i      
+ e r      
+ e s      
+ eU       
+39
+4
+52
+54
+ACC
+AckDat
+CON
+DstBytes
+DstGap
+DstLoad
+DstLoss
+DstPkts
+DstRate
+DstTCPBase
+DstWin
+Dur
+ECO
+FIN
+INT
+Load
+Loss
+Max
+Mean
+Min
+NRS
+Offset
+REQ
+RSP
+RST
+Rate
+RunTime
+Shutdown
+SrcBytes
+SrcGap
+SrcLoad
+SrcLoss
+SrcPkts
+SrcRate
+SrcTCPBase
+SrcWin
+Start
+Status
+Sum
+SynAck
+TST
+TcpRtt
+TotBytes
+TotPkts
+URP
+af11
+af12
+af41
+arp
+cs0
+cs4
+cs6
+cs7
+dHops
+dMeanPktSz
+dTos
+dTtl
+dVid
+e        
+ef
+icmp
+ipv6-icmp
+llc
+lldp
+nan
+pLoss
+sHops
+sMeanPktSz
+sTos
+sTtl
+sVid
+sctp
+tcp
+udp

@@ -1,0 +1,3 @@
+<config>
+    <interface hosts='*' address='10.x.x.x' netmask='255.255.0.0' mtu='1500' metric='1'/>
+</config>

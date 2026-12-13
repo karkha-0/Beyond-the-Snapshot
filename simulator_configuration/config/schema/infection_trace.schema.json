@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "infection_trace.schema.json",
+  "title": "DDoSimu5G infection trace",
+  "description": "Loaded by DataTrafficController from infectionFilePath when enableAttackApps or enableTrafficMod is set. Each entry infects one UE; its attack app then starts after the attack profile's timing.dormantDuration.",
+  "type": "object",
+  "required": [
+    "infectionData"
+  ],
+  "properties": {
+    "infectionData": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "node_id",
+          "malware_active_time"
+        ],
+        "properties": {
+          "node_id": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Index of the infected UE (dynamicUe[node_id])."
+          },
+          "malware_active_time": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Infection time in seconds. Shifted by an exponential delay with mean infectionTraceJitterSec when that controller parameter is > 0 (capped at sim-time-limit - 1 s). Entries at or before the current time are skipped."
+          }
+        }
+      }
+    }
+  }
+}

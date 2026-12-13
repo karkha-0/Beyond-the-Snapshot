@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "attack_profile.schema.json",
+  "title": "DDoSimu5G attack profile",
+  "description": "Profile loaded by BaseAttackApp::parseAttackProfile from the attackProfileFile parameter. Defaults apply when the key is missing and its section is present.",
+  "type": "object",
+  "required": [
+    "attackProfile",
+    "targetConfiguration"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "profileDescription": {
+      "type": "string",
+      "description": "Free-text description of the profile. Not read by the simulator."
+    },
+    "attackProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attackType"
+      ],
+      "properties": {
+        "attackType": {
+          "type": "string",
+          "description": "Registered attack class.",
+          "enum": [
+            "udp_flood",
+            "dns_flood",
+            "ntp_flood",
+            "icmp_flood",
+            "tcp_syn_flood",
+            "tcp_flag_flood",
+            "http_flood",
+            "slow_rate",
+            "dns_amplification"
+          ]
+        },
+        "attackStyle": {
+          "type": "string",
+          "enum": [
+            "intense",
+            "stealthy",
+            "pulsing",
+            "ramping",
+            "slowrate"
+          ],
+          "default": "intense",
+          "description": "Rate preset that fills initialRate, peakRate, rampDuration, burstOnDuration and burstOffDuration when the profile omits them; keys set in attackParameters override it. intense 500->1000 pps over 10 s; stealthy 5->50 pps over 60 s; pulsing 100 pps, burst 2 s on / 5 s off; ramping 10->500 pps over 20 s; slowrate 5->20 pps over 120 s. An unknown value stops the run."
+        },
+        "behaviorMode": {
+          "type": "string",
+          "description": "Effect on the UE's benign apps (slots 0..benignSlotEnd) when the attack starts: coexistence = keep running, replace = stop them, hybrid = double the gap between their flows / requests (half rate, flow shape unchanged).",
+          "default": "coexistence",
+          "enum": [
+            "coexistence",
+            "replace",
+            "hybrid"
+          ]
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dormantDuration": {
+          "type": "number",
+          "description": "Seconds between infection time and attack start.",
+          "default": 0.0,
+          "minimum": 0
+        },
+        "attackDuration": {
+          "type": "number",
+          "description": "Attack length in seconds. Attack stops at infection + dormantDuration + attackDuration. End it before sim-time-limit so open connections can close.",
+          "default": 300.0,
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "attackParameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "initialRate": {
+          "type": "integer",
+          "description": "Packet rate (pps) at attack start. Default from attackStyle. Used by: udp_flood, dns_flood, ntp_flood, icmp_flood, tcp_syn_flood, tcp_flag_flood, dns_amplification. With rampDuration > 0 and peakRate > initialRate the rate ramps; without a ramp the first burst ON phase runs at initialRate and later ON phases at peakRate.",
+          "minimum": 0
+        },
+        "peakRate": {
+          "type": "integer",
+          "description": "Packet rate (pps) after the ramp. Default from attackStyle. Must be > 0 for every attack type (validated), although http_flood and slow_rate do not use it.",
+          "exclusiveMinimum": 0
+        },
+        "rampDuration": {
+          "type": "number",
+          "description": "Seconds to ramp linearly from initialRate to peakRate; 0 = no ramp. Default from attackStyle. Used by the paced attacks (all except http_flood, slow_rate).",
+          "minimum": 0
+        },
+        "burstOnDuration": {
+          "type": "number",
+          "description": "Burst ON period (s). Burst mode is on when burstOnDuration and burstOffDuration are both > 0. Default from attackStyle. Used by the paced attacks.",
+          "minimum": 0
+        },
+        "burstOffDuration": {
+          "type": "number",
+          "description": "Burst OFF period (s). Default from attackStyle. Used by the paced attacks.",
+          "minimum": 0
+        },
+        "packetSize": {
+          "type": "integer",
+          "description": "Packet size in bytes. For tcp_flag_flood, tcp_syn_flood and icmp_flood it is the on-wire size (icmp: values < 28 fall back to 84); for UDP floods it is the payload. Used by: udp_flood, dns_flood, ntp_flood, icmp_flood, tcp_syn_flood, tcp_flag_flood.",
+          "default": 1400,
+          "minimum": 1
+        },
+        "enableSpoofing": {
+          "type": "boolean",
+          "description": "Spoof the source IP. Changes packets only for tcp_flag_flood. udp_flood / dns_flood / ntp_flood / dns_amplification write the spoofed address to the label only; tcp_syn_flood forces it off.",
+          "default": false
+        },
+        "maxFlows": {
+          "type": "integer",
+          "description": "Stop after this many flows; 0 = unlimited. Used by: icmp_flood, tcp_syn_flood, tcp_flag_flood.",
+          "default": 0,
+          "minimum": 0
+        },
+        "numSockets": {
+          "type": "integer",
+          "description": "Size of the UDP source-port socket pool. Used by: udp_flood, dns_flood, ntp_flood.",
+          "default": 1,
+          "minimum": 1
+        },
+        "srcWindowDist": {
+          "type": "string",
+          "description": "TCP advertised window per flow. Weighted distribution string: comma-separated tokens 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b], weight w) or bare 'v' (weight 1). Weights need not sum to 1. Empty string disables. Empty = 512. Used by: tcp_syn_flood, tcp_flag_flood.",
+          "default": ""
+        },
+        "tcpFlags": {
+          "type": "string",
+          "description": "TCP flag letters set on every packet (S, A, R, F, P, U, E, C), e.g. 'S', 'A', 'FPU'. Empty = SYN. Used by: tcp_flag_flood.",
+          "default": ""
+        },
+        "tcpPktsPerFlowDist": {
+          "type": "string",
+          "description": "Packets per 5-tuple. Weighted distribution string: comma-separated tokens 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b], weight w) or bare 'v' (weight 1). Weights need not sum to 1. Empty string disables. Empty = 1. Used by: tcp_flag_flood.",
+          "default": ""
+        },
+        "tcpIntraFlowDelayDist": {
+          "type": "string",
+          "description": "Seconds between packets of the same flow, drawn once per flow. Weighted distribution string: comma-separated tokens 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b], weight w) or bare 'v' (weight 1). Weights need not sum to 1. Empty string disables. Used by: tcp_flag_flood.",
+          "default": ""
+        },
+        "tcpOptionsBytes": {
+          "type": "integer",
+          "description": "Bytes of TCP options; payload = packetSize - 40 - tcpOptionsBytes. packetSize < 40 + tcpOptionsBytes throws at init. Used by: tcp_flag_flood.",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 40,
+          "multipleOf": 4
+        },
+        "udpPktsPerFlowDist": {
+          "type": "string",
+          "description": "Packets per source-port flow; after that the socket rebinds to a fresh source port. Weighted distribution string: comma-separated tokens 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b], weight w) or bare 'v' (weight 1). Weights need not sum to 1. Empty string disables. Empty = static port pool. Used by: udp_flood, dns_flood, ntp_flood.",
+          "default": ""
+        },
+        "udpIntraFlowDelayDist": {
+          "type": "string",
+          "description": "Seconds between packets of the same UDP flow, drawn once per flow. Needs udpPktsPerFlowDist. Weighted distribution string: comma-separated tokens 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b], weight w) or bare 'v' (weight 1). Weights need not sum to 1. Empty string disables. Empty = spacing set by the socket round-robin. Used by: udp_flood, dns_flood, ntp_flood.",
+          "default": ""
+        },
+        "rateJitter": {
+          "type": "number",
+          "description": "Fractional noise on each interval: interval x uniform(1 - j, 1 + j), j capped at 0.95. Used by every attack type: the send pacer (udp, dns, ntp, icmp, syn, flag, dns_amplification), UDP intra-flow gaps, http_flood request gaps and hold, slow_rate drip gaps.",
+          "default": 0.0,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "packetSizeJitter": {
+          "type": "number",
+          "description": "Relative size noise j (capped at 0.95); shape set by packetSizeDist. 0 = fixed size. Drawn per packet for udp_flood, dns_flood, ntp_flood, icmp_flood, tcp_syn_flood; per flow for tcp_flag_flood; per connection for http_flood when txSizeDist is empty.",
+          "default": 0.0,
+          "minimum": 0,
+          "maximum": 0.95
+        },
+        "packetSizeDist": {
+          "type": "string",
+          "description": "Shape of the size noise: uniform = base x (1 +/- j), truncnormal = sd base x j, lognormal = mean-preserving with CoV j. Result clamped to [1, 1500].",
+          "default": "uniform",
+          "enum": [
+            "uniform",
+            "truncnormal",
+            "lognormal"
+          ]
+        },
+        "ttlChoices": {
+          "type": "string",
+          "description": "Comma-separated TTL values; one is picked uniformly per session / socket. Empty = 64. Used by all types except dns_amplification (fixed 64).",
+          "default": ""
+        },
+        "rateModel": {
+          "type": "string",
+          "description": "Inter-packet interval: constant = 1/rate, exponential = Poisson arrivals capped at rateModelCapMul x mean. Used by the paced attacks.",
+          "default": "constant",
+          "enum": [
+            "constant",
+            "exponential"
+          ]
+        },
+        "rateModelCapMul": {
+          "type": "number",
+          "description": "Cap for exponential intervals, as a multiple of the mean interval. Only with rateModel = exponential.",
+          "default": 10.0,
+          "exclusiveMinimum": 0
+        },
+        "sessionStartJitterSec": {
+          "type": "number",
+          "description": "Mean (s) of an exponential delay added to each session / socket start. 0 = off. Used by: udp_flood, dns_flood, ntp_flood, http_flood, slow_rate.",
+          "default": 0.0,
+          "minimum": 0
+        },
+        "sessionDurationJitter": {
+          "type": "number",
+          "description": "CoV of log-normal noise on each burst ON period. 0 = off. Only in burst mode of the paced attacks.",
+          "default": 0.0,
+          "minimum": 0
+        },
+        "perBurstRateNoise": {
+          "type": "number",
+          "description": "CoV of normal noise on peakRate, drawn per burst. 0 = off. Only in burst mode of the paced attacks.",
+          "default": 0.0,
+          "minimum": 0
+        },
+        "queueDelayMsMin": {
+          "type": "number",
+          "description": "Lower bound (ms) of a uniform delay added to each send interval. Active when queueDelayMsMax > queueDelayMsMin. Used by the paced attacks.",
+          "default": 0.0,
+          "minimum": 0
+        },
+        "queueDelayMsMax": {
+          "type": "number",
+          "description": "Upper bound (ms) of the uniform send-interval delay.",
+          "default": 0.0,
+          "minimum": 0
+        },
+        "queryDomain": {
+          "type": "string",
+          "description": "Domain queried in each DNS request. Used by: dns_amplification."
+        },
+        "amplificationFactor": {
+          "type": "number",
+          "description": "Logged and recorded as a scalar only; does not change traffic.",
+          "minimum": 0
+        },
+        "openResolvers": {
+          "type": "string",
+          "description": "Resolver addresses or module names, separated by commas and/or spaces. Used by: dns_amplification."
+        }
+      }
+    },
+    "httpParameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Used by http_flood and slow_rate. These attacks are not paced by initialRate / peakRate: their load comes from numConnections and the per-connection hold / request timing.",
+      "properties": {
+        "numConnections": {
+          "type": "integer",
+          "description": "Concurrent TCP connections kept open per UE.",
+          "default": 10,
+          "minimum": 1
+        },
+        "httpMethod": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST"
+          ],
+          "default": "GET",
+          "description": "Request method of http_flood. POST adds Content-Type and Content-Length headers and a body of contentLength bytes. Any other value stops the run."
+        },
+        "requestPaths": {
+          "type": "string",
+          "description": "Comma-separated request paths, picked per request. Affects only the request length of http_flood when txSizeDist is empty.",
+          "default": "/"
+        },
+        "userAgent": {
+          "type": "string",
+          "description": "User-Agent header. Affects only the request length of http_flood when txSizeDist is empty.",
+          "default": "Mozilla/5.0"
+        },
+        "keepAlive": {
+          "type": "boolean",
+          "default": true,
+          "description": "Writes 'Connection: keep-alive' (true) or 'Connection: close' (false) in the request header, which changes the request size when txSizeDist is empty. Connection lifetime is set by holdDurationDist / reqCountDist, not by this key."
+        },
+        "contentLength": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0,
+          "description": "POST body size in bytes (http_flood, httpMethod = POST). Request size = headers + body unless txSizeDist is set."
+        },
+        "txSizeDist": {
+          "type": "string",
+          "description": "On-wire size (B) of each uplink request, drawn per request. Weighted distribution string: comma-separated tokens 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b], weight w) or bare 'v' (weight 1). Weights need not sum to 1. Empty string disables. Used by: http_flood, slow_rate. When set it overrides the size derived from the request headers.",
+          "default": ""
+        },
+        "holdDurationDist": {
+          "type": "string",
+          "description": "Seconds a connection is held before the client closes it. Weighted distribution string: comma-separated tokens 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b], weight w) or bare 'v' (weight 1). Weights need not sum to 1. Empty string disables. Used by: http_flood.",
+          "default": ""
+        },
+        "slowIntervalDist": {
+          "type": "string",
+          "description": "Seconds a slow connection is held (its duration), drawn per connection. Weighted distribution string: comma-separated tokens 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b], weight w) or bare 'v' (weight 1). Weights need not sum to 1. Empty string disables. Used by: slow_rate.",
+          "default": ""
+        },
+        "reqCountDist": {
+          "type": "string",
+          "description": "Requests sent per connection (http_flood: GETs, slow_rate: dripped requests). Empty = 1. Weighted distribution string: comma-separated tokens 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b], weight w) or bare 'v' (weight 1). Weights need not sum to 1. Empty string disables.",
+          "default": ""
+        }
+      }
+    },
+    "targetConfiguration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targets"
+      ],
+      "properties": {
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Target addresses or module names. Only targets[0] is used. For dns_amplification it is the victim recorded in the label; the packets go to openResolvers."
+        },
+        "targetPort": {
+          "type": "integer",
+          "description": "Destination port. Not used by icmp_flood (use 0) or dns_amplification (fixed 53).",
+          "default": 5000,
+          "minimum": 0,
+          "maximum": 65535
+        }
+      }
+    }
+  }
+}

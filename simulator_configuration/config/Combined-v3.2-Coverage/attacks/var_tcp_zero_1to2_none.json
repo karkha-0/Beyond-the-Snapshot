@@ -1,0 +1,44 @@
+{
+  "profileDescription": "COVERAGE variant zero-payload SYN (combined v3.2): 5G-NIDD SYN engine, bare SYN payload 0 B, no reply.",
+  "attackProfile": {
+    "attackType": "tcp_flag_flood",
+    "attackStyle": "intense",
+    "behaviorMode": "coexistence"
+  },
+  "timing": {
+    "dormantDuration": 1.0,
+    "attackDuration": 900.0
+  },
+  "attackParameters": {
+    "initialRate": 50,
+    "peakRate": 50,
+    "rampDuration": 0.0,
+    "burstOnDuration": 60,
+    "burstOffDuration": 100,
+    "maxFlows": 8000,
+    "packetSize": 52,
+    "enableSpoofing": false,
+    "rateJitter": 0.1,
+    "packetSizeJitter": 0.0,
+    "ttlChoices": "63,64",
+    "rateModel": "exponential",
+    "rateModelCapMul": 10.0,
+    "sessionStartJitterSec": 0.5,
+    "sessionDurationJitter": 0.2,
+    "perBurstRateNoise": 0.25,
+    "queueDelayMsMin": 1.0,
+    "queueDelayMsMax": 5.0,
+    "packetSizeDist": "uniform",
+    "srcWindowDist": "512:0.86,0:0.09,64:0.01,16384:0.04",
+    "tcpFlags": "S",
+    "tcpPktsPerFlowDist": "1:0.5,2:0.5",
+    "tcpIntraFlowDelayDist": "0.008-0.020:0.5,0.020-0.055:0.4,0.055-0.18:0.1",
+    "tcpOptionsBytes": 12
+  },
+  "targetConfiguration": {
+    "targets": [
+      "generalServer"
+    ],
+    "targetPort": 8083
+  }
+}

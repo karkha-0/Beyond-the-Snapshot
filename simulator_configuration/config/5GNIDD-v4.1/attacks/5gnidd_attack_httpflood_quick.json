@@ -1,0 +1,42 @@
+{
+  "profileDescription": "5G-NIDD Faithful v2 (3540s) - HTTP Flood QUICK regime -> httpServer:8081 (tiny 66B reply, hold~0). 3 UEs (dynamicUe[11..13]). Produces the minimal-exchange majority mode.",
+  "attackProfile": {
+    "attackType": "http_flood",
+    "attackStyle": "intense",
+    "behaviorMode": "coexistence"
+  },
+  "timing": {
+    "dormantDuration": 0.0,
+    "attackDuration": 3540.0
+  },
+  "attackParameters": {
+    "initialRate": 8,
+    "peakRate": 8,
+    "rampDuration": 0,
+    "rateJitter": 0.3,
+    "packetSize": 66,
+    "packetSizeJitter": 0.2,
+    "ttlChoices": "63",
+    "sessionStartJitterSec": 0.5,
+    "queueDelayMsMin": 1.0,
+    "queueDelayMsMax": 5.0,
+    "packetSizeDist": "lognormal"
+  },
+  "httpParameters": {
+    "numConnections": 6,
+    "httpMethod": "GET",
+    "requestPaths": "/,/api/resource,/api/data,/api/status",
+    "userAgent": "Mozilla/5.0 (compatible; IoT-Device/1.0)",
+    "keepAlive": false,
+    "contentLength": 66,
+    "txSizeDist": "44-90:0.62,90-140:0.22,140-230:0.12,230-400:0.04",
+    "reqCountDist": "1:0.47,2:0.24,3:0.14,4-8:0.11,8-14:0.04",
+    "holdDurationDist": "0.2-0.5:1.0"
+  },
+  "targetConfiguration": {
+    "targets": [
+      "httpServer"
+    ],
+    "targetPort": 8081
+  }
+}

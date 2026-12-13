@@ -1,0 +1,44 @@
+{
+  "profileDescription": "DTL-IDS-5G ymas flood MINI (flags=E)",
+  "attackProfile": {
+    "attackType": "tcp_flag_flood",
+    "attackStyle": "intense",
+    "behaviorMode": "coexistence"
+  },
+  "timing": {
+    "dormantDuration": 0.0,
+    "attackDuration": 100000.0
+  },
+  "attackParameters": {
+    "initialRate": 23,
+    "peakRate": 23,
+    "rampDuration": 0.0,
+    "burstOnDuration": 0,
+    "burstOffDuration": 0,
+    "maxFlows": 548682,
+    "packetSize": 390,
+    "enableSpoofing": false,
+    "rateJitter": 0.2,
+    "packetSizeJitter": 0.35,
+    "ttlChoices": "63,64",
+    "rateModel": "exponential",
+    "rateModelCapMul": 10.0,
+    "sessionStartJitterSec": 0.5,
+    "sessionDurationJitter": 0.2,
+    "perBurstRateNoise": 0.5,
+    "queueDelayMsMin": 1.0,
+    "queueDelayMsMax": 5.0,
+    "packetSizeDist": "lognormal",
+    "srcWindowDist": "8192:1.0",
+    "tcpFlags": "E",
+    "tcpPktsPerFlowDist": "1:0.10,2:0.30,3:0.30,4:0.25,5:0.05",
+    "tcpIntraFlowDelayDist": "0.3-3:0.25,3-10:0.35,10-22:0.25,22-45:0.15" ,
+    "tcpOptionsBytes": 0
+  },
+  "targetConfiguration": {
+    "targets": [
+      "generalServer"
+    ],
+    "targetPort": 443
+  }
+}

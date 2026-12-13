@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<internetCloud symmetric="true">
+    <parameters>
+        <!-- Core network paths: UPF <-> internetCloud -->
+        <traffic src="internetCloud" dest="upf" delay="5ms + truncnormal(10ms, 2ms)" datarate="uniform(500Mbps, 1Gbps)" drop="uniform(0,1) &lt; 0.001" />
+        <traffic src="upf" dest="internetCloud" delay="5ms + truncnormal(10ms, 2ms)" datarate="uniform(500Mbps, 1Gbps)" drop="uniform(0,1) &lt; 0.001" />
+        
+        <!-- Application router paths: appRouter <-> internetCloud -->
+        <traffic src="internetCloud" dest="appRouter" delay="3ms + truncnormal(5ms, 1ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.0005" />
+        <traffic src="appRouter" dest="internetCloud" delay="3ms + truncnormal(5ms, 1ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.0005" />
+        
+        <!-- UPF <-> Application Router (edge network path) -->
+        <!-- 1% drop per direction on the hop used by the TCP attacks; UDP floods are captured at the UPF before it. -->
+        <traffic src="upf" dest="appRouter" delay="2ms + truncnormal(3ms, 0.5ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.01" />
+        <traffic src="appRouter" dest="upf" delay="2ms + truncnormal(3ms, 0.5ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.01" />
+        
+        <!-- Application servers <-> appRouter (LAN speeds). UDP servers almost lossless, TCP-bearing servers 0.5% drop per direction. -->
+        <traffic src="appRouter" dest="udpServer" delay="0.5ms + truncnormal(1ms, 0.2ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.00001" />
+        <traffic src="udpServer" dest="appRouter" delay="0.5ms + truncnormal(1ms, 0.2ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.00001" />
+        
+        <!-- appRouter <-> TCP-bearing servers: this delay sets the TCP round-trip time seen at the UPF. -->
+        <traffic src="appRouter" dest="tcpServer" delay="10ms + truncnormal(3ms, 1ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.005" />
+        <traffic src="tcpServer" dest="appRouter" delay="10ms + truncnormal(3ms, 1ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.005" />
+        
+        <traffic src="appRouter" dest="httpServer" delay="10ms + truncnormal(3ms, 1ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.005" />
+        <traffic src="httpServer" dest="appRouter" delay="10ms + truncnormal(3ms, 1ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.005" />
+        
+        <traffic src="appRouter" dest="dnsServer" delay="0.5ms + truncnormal(1ms, 0.2ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.00001" />
+        <traffic src="dnsServer" dest="appRouter" delay="0.5ms + truncnormal(1ms, 0.2ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.00001" />
+        
+        <traffic src="appRouter" dest="generalServer" delay="10ms + truncnormal(3ms, 1ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.005" />
+        <traffic src="generalServer" dest="appRouter" delay="10ms + truncnormal(3ms, 1ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.005" />
+        
+        <!-- No direct UPF entries for the TCP-bearing servers, so their traffic goes upf <-> appRouter <-> server.
+             The UDP and DNS servers keep direct UPF paths. -->
+        <traffic src="upf" dest="udpServer" delay="2ms + truncnormal(3ms, 0.5ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.0001" />
+        <traffic src="udpServer" dest="upf" delay="2ms + truncnormal(3ms, 0.5ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.0001" />
+
+        <traffic src="upf" dest="dnsServer" delay="2ms + truncnormal(3ms, 0.5ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.0001" />
+        <traffic src="dnsServer" dest="upf" delay="2ms + truncnormal(3ms, 0.5ms)" datarate="uniform(1Gbps, 10Gbps)" drop="uniform(0,1) &lt; 0.0001" />
+    </parameters>
+</internetCloud>

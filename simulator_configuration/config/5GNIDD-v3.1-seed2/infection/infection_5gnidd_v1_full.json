@@ -1,0 +1,30 @@
+{
+  "infectionData": [
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 5.0,   "node_postion_at_active_infected": "(550.00,1250.00)", "node_id": 0 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 10.0,  "node_postion_at_active_infected": "(450.00,1350.00)", "node_id": 1 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 15.0,  "node_postion_at_active_infected": "(550.00,850.00)",  "node_id": 2 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 20.0,  "node_postion_at_active_infected": "(450.00,950.00)",  "node_id": 3 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 25.0,  "node_postion_at_active_infected": "(950.00,850.00)",  "node_id": 4 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 30.0,  "node_postion_at_active_infected": "(1050.00,950.00)", "node_id": 5 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 35.0,  "node_postion_at_active_infected": "(900.00,950.00)",  "node_id": 6 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 40.0,  "node_postion_at_active_infected": "(1100.00,850.00)", "node_id": 7 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 45.0,  "node_postion_at_active_infected": "(1450.00,850.00)", "node_id": 8 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 50.0,  "node_postion_at_active_infected": "(1550.00,950.00)", "node_id": 9 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 55.0,  "node_postion_at_active_infected": "(1050.00,850.00)", "node_id": 10 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 60.0,  "node_postion_at_active_infected": "(1550.00,1250.00)","node_id": 11 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 65.0,  "node_postion_at_active_infected": "(950.00,1300.00)", "node_id": 12 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 70.0,  "node_postion_at_active_infected": "(1450.00,1250.00)","node_id": 13 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 75.0,  "node_postion_at_active_infected": "(1050.00,1350.00)","node_id": 14 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 80.0,  "node_postion_at_active_infected": "(950.00,1150.00)", "node_id": 15 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 85.0,  "node_postion_at_active_infected": "(1150.00,850.00)", "node_id": 16 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 90.0,  "node_postion_at_active_infected": "(1350.00,1050.00)","node_id": 17 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 95.0,  "node_postion_at_active_infected": "(1400.00,1100.00)","node_id": 18 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 100.0, "node_postion_at_active_infected": "(900.00,1200.00)", "node_id": 19 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 105.0, "node_postion_at_active_infected": "(1300.00,1150.00)","node_id": 20 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 110.0, "node_postion_at_active_infected": "(700.00,1000.00)", "node_id": 21 },
+    { "infected_by": -1, "infection_status": "Infected Active", "malware_active_time": 115.0, "node_postion_at_active_infected": "(800.00,1100.00)", "node_id": 35 },
+    { "infected_by": -1, "infection_status": "Infected Active (silent app[11])", "malware_active_time": 120.0, "node_postion_at_active_infected": "(900.00,1200.00)", "node_id": 19 },
+    { "infected_by": -1, "infection_status": "Infected Active (silent app[11])", "malware_active_time": 125.0, "node_postion_at_active_infected": "(1300.00,1150.00)","node_id": 20 },
+    { "infected_by": -1, "infection_status": "Infected Active (silent app[11])", "malware_active_time": 130.0, "node_postion_at_active_infected": "(700.00,1000.00)", "node_id": 21 }
+  ]
+}

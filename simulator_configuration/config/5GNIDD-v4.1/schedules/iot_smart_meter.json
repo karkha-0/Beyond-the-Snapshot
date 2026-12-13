@@ -1,0 +1,41 @@
+{
+  "deviceType": "smart_meter",
+  "schedule": [
+    {
+      "app_id": 0,
+      "type": "udp",
+      "startTime": 0,
+      "duration": 600,
+      "destAddress": "udpServer",
+      "destPort": 5000,
+      "messageLength": 96,
+      "sendInterval": 150.0,
+      "burstSize": 1
+    },
+    {
+      "app_id": 1,
+      "type": "dns",
+      "startTime": 0,
+      "duration": 605,
+      "destAddress": "dnsServer",
+      "destPort": 53,
+      "queryLength": 64,
+      "queryInterval": 120.0
+    },
+    {
+      "app_id": 2,
+      "type": "http",
+      "startTime": 0,
+      "duration": 600,
+      "destAddress": "httpServer",
+      "destPort": 80,
+      "requestLength": 256,
+      "numRequests": 2,
+      "requestInterval": 250.0,
+      "httpMethod": "GET",
+      "requestPaths": ["/m2m/config", "/m2m/firmware", "/m2m/tariff"],
+      "userAgent": "SmartMeter/2.1 (Linux; NB-IoT) CoAP-HTTP-Bridge/1.0",
+      "contentType": "application/json"
+    }
+  ]
+}

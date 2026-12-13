@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "traffic_schedule.schema.json",
+  "title": "DDoSimu5G benign traffic schedule",
+  "description": "Loaded by DynamicTrafficSender from trafficScheduleFile. Each app of a UE picks the schedule entry whose app_id equals its index and runs one protocol handler. Keys are read with fixed types; a value of the wrong JSON type stops the run.",
+  "type": "object",
+  "required": [
+    "schedule"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "deviceType": {
+      "type": "string",
+      "description": "Written to the trafficType column of the label CSV; no effect on traffic.",
+      "default": "unknown"
+    },
+    "description": {
+      "description": "Not read by the simulator."
+    },
+    "schedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "app_id",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "app_id": {
+            "type": "integer",
+            "description": "Index of the DynamicTrafficSender app (dynamicUe[*].app[app_id]) that runs this entry. Only the first entry per app_id is used.",
+            "minimum": 0
+          },
+          "type": {
+            "type": "string",
+            "description": "Protocol handler. idle (or any unknown value) creates no handler, so the app sends nothing.",
+            "enum": [
+              "udp",
+              "dns",
+              "tcp",
+              "http",
+              "icmp",
+              "idle"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "description": "Written to the label CSV only; not put on packets.",
+            "default": "benign"
+          },
+          "destAddress": {
+            "type": "string",
+            "description": "Destination host or module name. All types.",
+            "default": ""
+          },
+          "destPort": {
+            "type": "integer",
+            "description": "Destination port. udp, dns, tcp, http (icmp ignores it).",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "startTime": {
+            "type": "number",
+            "description": "Seconds after the app starts before its first packet or connection. The end time is startTime + duration.",
+            "default": 0.0,
+            "minimum": 0
+          },
+          "duration": {
+            "type": "number",
+            "description": "Seconds of traffic after startTime. Checked when the next send is due.",
+            "default": 100.0,
+            "minimum": 0
+          },
+          "sessionMode": {
+            "type": "boolean",
+            "description": "udp: with numSessions > 1, runs numSessions sockets concurrently, each with its own burst/idle cycle and a fresh source port per burst. dns: sends on a timer independent of replies (and round-robins numSessions sockets when > 1). Not used by tcp, http, icmp.",
+            "default": false
+          },
+          "numSessions": {
+            "type": "integer",
+            "description": "Number of concurrent sockets for udp / dns with sessionMode (udp: must be < 2000).",
+            "default": 1,
+            "minimum": 1
+          },
+          "sizeDist": {
+            "type": "string",
+            "description": "Per-flow on-wire size in bytes; overrides messageLength (udp, payload = size - 28) and packetSize (icmp). Weighted distribution string: comma-separated 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b]) or bare 'v'. Empty = disabled.",
+            "default": ""
+          },
+          "ttlDist": {
+            "type": "string",
+            "description": "IP TTL per flow (udp, dns, icmp; tcp/http use 64). Range tokens yield the lower bound. Weighted distribution string: comma-separated 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b]) or bare 'v'. Empty = disabled.",
+            "default": ""
+          },
+          "pktCountDist": {
+            "type": "string",
+            "description": "Packets per burst for udp; overrides burstSize. Weighted distribution string: comma-separated 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b]) or bare 'v'. Empty = disabled.",
+            "default": ""
+          },
+          "messageLength": {
+            "type": "integer",
+            "description": "udp payload bytes when sizeDist is empty.",
+            "default": 512,
+            "minimum": 0
+          },
+          "sendInterval": {
+            "type": "number",
+            "description": "udp without sessionMode: gap (s) between bursts; udp with sessionMode: default for burstOffDuration. icmp: mean of the exponential gap between echoes.",
+            "exclusiveMinimum": 0
+          },
+          "burstSize": {
+            "type": "integer",
+            "description": "udp packets per burst when pktCountDist is empty. Without sessionMode the packets of a burst are 1 ms apart.",
+            "default": 1,
+            "minimum": 1
+          },
+          "burstOnDuration": {
+            "type": "number",
+            "description": "udp with sessionMode: time (s) over which a burst's packets are spread. Not used otherwise.",
+            "default": 0.0,
+            "minimum": 0
+          },
+          "burstOffDuration": {
+            "type": "number",
+            "description": "udp with sessionMode: idle gap (s) between bursts of a socket (default sendInterval). Not used otherwise.",
+            "minimum": 0
+          },
+          "burstOnDist": {
+            "type": "string",
+            "description": "udp with sessionMode: per-burst span (s); overrides burstOnDuration. Weighted distribution string: comma-separated 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b]) or bare 'v'. Empty = disabled.",
+            "default": ""
+          },
+          "queryLength": {
+            "type": "integer",
+            "description": "dns query payload bytes (at least 29).",
+            "default": 64,
+            "minimum": 0
+          },
+          "queryInterval": {
+            "type": "number",
+            "description": "dns gap (s) between queries. Without sessionMode the next query is sent only after the reply arrives.",
+            "default": 5.0,
+            "exclusiveMinimum": 0
+          },
+          "requestLength": {
+            "type": "integer",
+            "description": "tcp payload bytes per request when requestLengthDist is empty; for http a lower bound raised to the header length.",
+            "default": 512,
+            "minimum": 0
+          },
+          "requestLengthDist": {
+            "type": "string",
+            "description": "tcp / http per-request size in bytes. Weighted distribution string: comma-separated 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b]) or bare 'v'. Empty = disabled.",
+            "default": ""
+          },
+          "requestInterval": {
+            "type": "number",
+            "description": "tcp / http think time (s) between requests when requestIntervalDist is empty.",
+            "default": 1.0,
+            "minimum": 0
+          },
+          "requestIntervalDist": {
+            "type": "string",
+            "description": "tcp / http per-request think time (s); also the gap before a reconnect. Weighted distribution string: comma-separated 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b]) or bare 'v'. Empty = disabled.",
+            "default": ""
+          },
+          "numRequests": {
+            "type": "integer",
+            "description": "tcp / http request limit, only when keepAlive is false. After the limit the connection stays open idle until the simulation ends.",
+            "default": 10,
+            "minimum": 0
+          },
+          "keepAlive": {
+            "type": "boolean",
+            "description": "tcp / http: true = ignore numRequests and send until the end time. Not an HTTP header setting.",
+            "default": false
+          },
+          "reconnectAfterRequests": {
+            "type": "integer",
+            "description": "tcp / http: open a new connection (new 5-tuple) every K requests; 0 = one persistent connection.",
+            "default": 0,
+            "minimum": 0
+          },
+          "reconnectAfterRequestsDist": {
+            "type": "string",
+            "description": "tcp / http: K drawn per connection; non-empty enables reconnecting. Weighted distribution string: comma-separated 'v:w' (value v, weight w), 'a-b:w' (uniform over [a,b]) or bare 'v'. Empty = disabled.",
+            "default": ""
+          },
+          "closeAfterResponse": {
+            "type": "boolean",
+            "description": "tcp / http with reconnecting: close after the response arrives instead of right after the request.",
+            "default": false
+          },
+          "httpMethod": {
+            "type": "string",
+            "description": "http request line method. Only changes the header length (POST adds Content-Type / Content-Length lines).",
+            "default": "GET"
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "http User-Agent; only changes the header length.",
+            "default": "Generic/1.0"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "http Content-Type for POST; only changes the header length.",
+            "default": "application/json"
+          },
+          "requestPaths": {
+            "description": "http request paths (array, or comma-separated string), used round-robin; only change the header length.",
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "packetSize": {
+            "type": "integer",
+            "description": "icmp on-wire size (at least 28) when sizeDist is empty.",
+            "default": 98,
+            "minimum": 0
+          },
+          "comment": {
+            "description": "Not read by the simulator."
+          }
+        }
+      }
+    }
+  }
+}

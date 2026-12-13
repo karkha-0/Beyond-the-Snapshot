@@ -1,0 +1,41 @@
+{
+  "profileDescription": "DTL-IDS-5G udp_flood v2 (NTP-port, dst :123) - Path B ephemeral-port rebind",
+  "attackProfile": {
+    "attackType": "dns_flood",
+    "attackStyle": "intense",
+    "behaviorMode": "coexistence"
+  },
+  "timing": {
+    "dormantDuration": 0.0,
+    "attackDuration": 860.0
+  },
+  "attackParameters": {
+    "initialRate": 890,
+    "peakRate": 890,
+    "rampDuration": 0.0,
+    "burstOnDuration": 0,
+    "burstOffDuration": 0,
+    "numSockets": 8000,
+    "udpPktsPerFlowDist": "1:0.50,2:0.24,3:0.12,4:0.07,5:0.04,6:0.03",
+    "udpIntraFlowDelayDist": "2-6:0.27,6-11:0.44,11-18:0.29",
+    "enableSpoofing": false,
+    "rateJitter": 0.2,
+    "packetSizeJitter": 0.25,
+    "ttlChoices": "63",
+    "rateModel": "constant",
+    "rateModelCapMul": 10.0,
+    "sessionStartJitterSec": 0.5,
+    "sessionDurationJitter": 0.0,
+    "perBurstRateNoise": 0.0,
+    "queueDelayMsMin": 1.0,
+    "queueDelayMsMax": 5.0,
+    "packetSizeDist": "uniform",
+    "packetSize": 350
+  },
+  "targetConfiguration": {
+    "targets": [
+      "generalServer"
+    ],
+    "targetPort": 123
+  }
+}

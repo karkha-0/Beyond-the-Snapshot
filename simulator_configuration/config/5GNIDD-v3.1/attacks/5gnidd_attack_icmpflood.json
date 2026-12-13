@@ -1,0 +1,39 @@
+{
+  "profileDescription": "5G-NIDD Faithful v1 FULL (3600s) - ICMP echo flood -> generalServer. 1 UE. peakRate=1 pps, numSessions=1080 cap, packetSize=42.",
+  "attackProfile": {
+    "attackType": "icmp_flood",
+    "attackStyle": "intense",
+    "behaviorMode": "coexistence"
+  },
+  "timing": {
+    "dormantDuration": 0.0,
+    "attackDuration": 3590.0
+  },
+  "attackParameters": {
+    "initialRate": 1,
+    "peakRate": 1,
+    "rampDuration": 0.0,
+    "burstOnDuration": 0.0,
+    "burstOffDuration": 0.0,
+    "maxFlows": 1155,
+    "packetSize": 42,
+    "enableSpoofing": false,
+    "rateJitter": 0.3,
+    "packetSizeJitter": 0.048,
+    "ttlChoices": "63",
+    "rateModel": "exponential",
+    "rateModelCapMul": 10.0,
+    "sessionStartJitterSec": 0.5,
+    "sessionDurationJitter": 0.2,
+    "perBurstRateNoise": 0.0,
+    "queueDelayMsMin": 1.0,
+    "queueDelayMsMax": 5.0,
+    "packetSizeDist": "uniform"
+  },
+  "targetConfiguration": {
+    "targets": [
+      "generalServer"
+    ],
+    "targetPort": 0
+  }
+}

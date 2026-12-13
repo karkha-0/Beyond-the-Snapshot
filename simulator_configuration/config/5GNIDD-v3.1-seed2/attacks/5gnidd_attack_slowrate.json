@@ -1,0 +1,42 @@
+{
+  "profileDescription": "5G-NIDD Faithful v2 (Path B, 3540s) - Slowrate DoS -> generalServer:80. 5 UEs (dynamicUe[14..18]). Short-lived held-open connections (~3.67s) then reconnect.",
+  "attackProfile": {
+    "attackType": "slow_rate",
+    "attackStyle": "slowrate",
+    "behaviorMode": "coexistence"
+  },
+  "timing": {
+    "dormantDuration": 0.0,
+    "attackDuration": 3540.0
+  },
+  "attackParameters": {
+    "initialRate": 10,
+    "peakRate": 10,
+    "rampDuration": 0,
+    "rateJitter": 0.3,
+    "packetSize": 82,
+    "packetSizeJitter": 0.9,
+    "ttlChoices": "63",
+    "sessionStartJitterSec": 0.5,
+    "queueDelayMsMin": 1.0,
+    "queueDelayMsMax": 5.0,
+    "packetSizeDist": "uniform"
+  },
+  "httpParameters": {
+    "numConnections": 16,
+    "httpMethod": "GET",
+    "requestPaths": "/,/api/resource,/api/data,/api/status",
+    "userAgent": "Mozilla/5.0 (compatible; SlowClient/1.0)",
+    "keepAlive": false,
+    "contentLength": 69,
+    "txSizeDist": "140-185:0.52,185-235:0.33,235-300:0.15",
+    "slowIntervalDist": "1-3:0.28,3-4.2:0.37,4.2-8:0.2,8-18:0.1,18-40:0.05",
+    "reqCountDist": "1:0.4,2:0.22,3:0.15,4-7:0.15,7-14:0.08"
+  },
+  "targetConfiguration": {
+    "targets": [
+      "generalServer"
+    ],
+    "targetPort": 80
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "profileDescription": "5G-NIDD Faithful v2 (Path B, 3540s) - HTTP Flood DOWNLOAD regime -> httpServer:80 (big reply). 3 UEs (dynamicUe[8..10]). Paired with the QUICK regime (httpflood_quick.json -> :8081, tiny reply). The two ports COUPLE reply-size to flow-shape: this regime = big download + short hold -> the Dur>0 / dMeanPktSz~1088 tail; quick = tiny reply + hold~0 -> the dominant minimal mode (dMeanPktSz 66, Dur 0). Restored 2026-07-23 after the single-download run gave dMeanPktSz med 866 vs real 66.",
+  "attackProfile": {
+    "attackType": "http_flood",
+    "attackStyle": "intense",
+    "behaviorMode": "coexistence"
+  },
+  "timing": {
+    "dormantDuration": 0.0,
+    "attackDuration": 3540.0
+  },
+  "attackParameters": {
+    "initialRate": 8,
+    "peakRate": 8,
+    "rampDuration": 0,
+    "rateJitter": 0.3,
+    "packetSize": 66,
+    "packetSizeJitter": 0.2,
+    "ttlChoices": "63",
+    "sessionStartJitterSec": 0.5,
+    "queueDelayMsMin": 1.0,
+    "queueDelayMsMax": 5.0,
+    "packetSizeDist": "lognormal"
+  },
+  "httpParameters": {
+    "numConnections": 12,
+    "httpMethod": "GET",
+    "requestPaths": "/,/api/resource,/api/data,/api/status",
+    "userAgent": "Mozilla/5.0 (compatible; IoT-Device/1.0)",
+    "keepAlive": false,
+    "contentLength": 66,
+    "txSizeDist": "44-90:0.62,90-140:0.22,140-230:0.12,230-400:0.04",
+    "holdDurationDist": "0-1:0.5,1-4:0.25,4-15:0.15,15-33:0.1"
+  },
+  "targetConfiguration": {
+    "targets": [
+      "httpServer"
+    ],
+    "targetPort": 80
+  }
+}

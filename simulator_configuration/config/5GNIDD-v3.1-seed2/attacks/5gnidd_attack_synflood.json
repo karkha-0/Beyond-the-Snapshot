@@ -1,0 +1,44 @@
+{
+  "profileDescription": "5G-NIDD Faithful v1 FULL (3600s) - SYN Flood. 3 UEs (dynamicUe[19..21]). numSessions=3000 (cap), peakRate=50.",
+  "attackProfile": {
+    "attackType": "tcp_flag_flood",
+    "attackStyle": "intense",
+    "behaviorMode": "coexistence"
+  },
+  "timing": {
+    "dormantDuration": 0.0,
+    "attackDuration": 3590.0
+  },
+  "attackParameters": {
+    "initialRate": 50,
+    "peakRate": 50,
+    "rampDuration": 0.0,
+    "burstOnDuration": 60,
+    "burstOffDuration": 100,
+    "maxFlows": 2776,
+    "packetSize": 54,
+    "enableSpoofing": false,
+    "rateJitter": 0.1,
+    "packetSizeJitter": 0.037,
+    "ttlChoices": "63,64",
+    "rateModel": "exponential",
+    "rateModelCapMul": 10.0,
+    "sessionStartJitterSec": 0.5,
+    "sessionDurationJitter": 0.2,
+    "perBurstRateNoise": 0.25,
+    "queueDelayMsMin": 1.0,
+    "queueDelayMsMax": 5.0,
+    "packetSizeDist": "uniform",
+    "srcWindowDist": "512:0.86,0:0.09,64:0.01,16384:0.04",
+    "tcpFlags": "S",
+    "tcpPktsPerFlowDist": "1:0.14,2:0.86",
+    "tcpIntraFlowDelayDist": "0.008-0.020:0.5,0.020-0.055:0.4,0.055-0.18:0.1",
+    "tcpOptionsBytes": 12
+  },
+  "targetConfiguration": {
+    "targets": [
+      "generalServer"
+    ],
+    "targetPort": 8080
+  }
+}

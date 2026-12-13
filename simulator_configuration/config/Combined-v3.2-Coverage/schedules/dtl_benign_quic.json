@@ -1,0 +1,20 @@
+{
+  "deviceType": "dtl_benign_quic",
+  "schedule": [
+    {
+      "app_id": 0,
+      "type": "udp",
+      "startTime": 2,
+      "duration": 7190,
+      "destAddress": "tcpServer",
+      "destPort": 443,
+      "sessionMode": true,
+      "numSessions": 8,
+      "burstOnDuration": 0.5,
+      "burstOffDuration": 30.0,
+      "burstOnDist": "0.08-0.2:0.25,0.2-0.6:0.30,0.6-5:0.15,5-20:0.18,20-60:0.12",
+      "sizeDist": "59-80:0.35,80-150:0.30,150-400:0.20,400-900:0.10,900-1278:0.05",
+      "pktCountDist": "3-7:0.20,7-14:0.30,14-41:0.30,41-104:0.15,104-300:0.05"
+    }
+  ]
+}

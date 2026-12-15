@@ -1,0 +1,7 @@
+set,cls,TRTR,TRTR_ci,TSTS,TSTS_ci,TSTR,TSTR_ci,TRTS,TRTS_ci
+behavioral,benign,1.0,0.0,1.0,0.0,0.836,0.007,0.722,0.038
+behavioral,tcp_flood,1.0,0.0,1.0,0.0,0.755,0.015,0.842,0.012
+behavioral,udpflood,1.0,0.0,1.0,0.0,1.0,0.0,0.653,0.123
+all,benign,1.0,0.0,1.0,0.0,0.919,0.004,0.666,0.035
+all,tcp_flood,1.0,0.0,1.0,0.0,0.642,0.127,0.769,0.031
+all,udpflood,1.0,0.0,1.0,0.0,0.861,0.041,0.226,0.11

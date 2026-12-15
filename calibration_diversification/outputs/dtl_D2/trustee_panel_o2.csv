@@ -1,0 +1,13 @@
+expert,feature_set,domain,n_feat,fidelity,top1,top1_modal,top3_features
+RF,behavioral,REAL,66,1.0,0.509,bwd_header_len,"bwd_header_len, fwd_pkt_len_min, bwd_iat_min"
+RF,behavioral,SIM,66,1.0,0.51,protocol,"protocol, pkt_len_min, flow_duration"
+RF,all,REAL,79,1.0,0.9,dst_port,"dst_port, src_port, protocol"
+RF,all,SIM,79,1.0,0.51,protocol,"protocol, pkt_len_min, src_port"
+MLP,behavioral,REAL,66,1.0,0.509,bwd_header_len,"bwd_header_len, fwd_pkt_len_min, bwd_iat_min"
+MLP,behavioral,SIM,66,1.0,0.509,protocol,"protocol, pkt_len_min, flow_duration"
+MLP,all,REAL,79,1.0,0.9,dst_port,"dst_port, src_port, protocol"
+MLP,all,SIM,79,1.0,0.51,protocol,"protocol, pkt_len_min, src_port"
+GB,behavioral,REAL,66,1.0,0.509,bwd_header_len,"bwd_header_len, fwd_pkt_len_min, bwd_iat_min"
+GB,behavioral,SIM,66,1.0,0.51,protocol,"protocol, pkt_len_min, flow_duration"
+GB,all,REAL,79,1.0,0.9,dst_port,"dst_port, src_port, protocol"
+GB,all,SIM,79,1.0,0.51,protocol,"protocol, pkt_len_min, src_port"

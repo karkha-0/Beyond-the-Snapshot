@@ -1,0 +1,10 @@
+,count,pct_of_total
+UDPFlood,457340,37.61
+Benign,477737,39.29
+TCPConnectScan,20052,1.65
+SYNScan,20043,1.65
+UDPScan,15906,1.31
+ICMPFlood,1155,0.09
+HTTPFlood,140812,11.58
+SYNFlood,9721,0.8
+SlowrateDoS,73124,6.01

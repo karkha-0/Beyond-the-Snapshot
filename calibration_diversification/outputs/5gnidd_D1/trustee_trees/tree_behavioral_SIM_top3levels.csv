@@ -1,0 +1,14 @@
+node,depth,path,is_leaf,split_feature,threshold,samples,majority,p_benign,p_httpflood,p_icmpflood,p_slowratedos,p_synflood,p_udpflood
+0,0,root,False,TcpRtt,0.007033500005491078,8066,benign,0.2101,0.1878,0.0279,0.1961,0.2033,0.1747
+1,1,TcpRtt <= 0.01,False,tcp,0.5,4992,benign,0.3395,0.0024,0.0451,0.0022,0.3285,0.2823
+2,2,TcpRtt <= 0.01 & tcp <= 0.50,False,sMeanPktSz,41.89999961853027,3284,benign,0.5024,0.0,0.0685,0.0,0.0,0.429
+3,3,TcpRtt <= 0.01 & tcp <= 0.50 & sMeanPktSz <= 41.90,False,ECO,0.5,698,udpflood,0.0029,0.0,0.1146,0.0,0.0,0.8825
+6,3,TcpRtt <= 0.01 & tcp <= 0.50 & sMeanPktSz > 41.90,False,TotBytes,42.5,2586,benign,0.6373,0.0,0.0561,0.0,0.0,0.3067
+27,2,TcpRtt <= 0.01 & tcp > 0.50,True,,,1708,synflood,0.0263,0.007,0.0,0.0064,0.9602,0.0
+28,1,TcpRtt > 0.01,False,Rate,12.744997501373291,3074,slowratedos,0.0,0.4889,0.0,0.5111,0.0,0.0
+29,2,TcpRtt > 0.01 & Rate <= 12.74,False,dMeanPktSz,455.9166564941406,1208,slowratedos,0.0,0.154,0.0,0.846,0.0,0.0
+30,3,TcpRtt > 0.01 & Rate <= 12.74 & dMeanPktSz <= 455.92,False,dMeanPktSz,57.788888931274414,1125,slowratedos,0.0,0.0942,0.0,0.9058,0.0,0.0
+37,3,TcpRtt > 0.01 & Rate <= 12.74 & dMeanPktSz > 455.92,True,,,83,httpflood,0.0,0.9639,0.0,0.0361,0.0,0.0
+38,2,TcpRtt > 0.01 & Rate > 12.74,False,RunTime,0.11700049787759781,1866,httpflood,0.0,0.7058,0.0,0.2942,0.0,0.0
+39,3,TcpRtt > 0.01 & Rate > 12.74 & RunTime <= 0.12,True,,,489,slowratedos,0.0,0.0041,0.0,0.9959,0.0,0.0
+40,3,TcpRtt > 0.01 & Rate > 12.74 & RunTime > 0.12,True,,,1377,httpflood,0.0,0.955,0.0,0.045,0.0,0.0

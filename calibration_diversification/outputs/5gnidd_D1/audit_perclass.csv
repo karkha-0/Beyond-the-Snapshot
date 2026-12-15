@@ -1,0 +1,10 @@
+cls,n,port_resolvable_share,bg_port_share_of_all,bg_port_share_of_resolvable,zero_bwd_share
+Benign,477737,0.1616,0.0585,0.3622,0.8971
+HTTPFlood,140812,1.0,1.0,1.0,0.1191
+ICMPFlood,1155,1.0,0.0,0.0,0.0009
+SYNFlood,9721,1.0,1.0,1.0,0.1425
+SYNScan,20043,0.9751,0.0132,0.0135,0.9959
+SlowrateDoS,73124,1.0,1.0,1.0,0.0028
+TCPConnectScan,20052,0.9751,0.0136,0.0139,0.9955
+UDPFlood,457340,0.0,0.0,,1.0
+UDPScan,15906,0.9831,0.0146,0.0148,0.9975

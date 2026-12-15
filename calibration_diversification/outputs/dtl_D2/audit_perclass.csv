@@ -1,0 +1,4 @@
+cls,n,bg_port_share,zero_bwd_share
+benign,967524,0.0025,0.0
+tcp_flood,4389462,1.0,0.0
+udp_flood,381073,1.0,0.0

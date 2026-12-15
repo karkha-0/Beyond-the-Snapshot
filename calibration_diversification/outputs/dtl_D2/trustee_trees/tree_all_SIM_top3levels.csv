@@ -1,0 +1,6 @@
+node,depth,path,is_leaf,split_feature,threshold,samples,majority,p_benign,p_tcp_flood,p_udpflood
+0,0,root,False,pkt_len_min,53.0,4704,tcp_flood,0.3284,0.3374,0.3342
+1,1,pkt_len_min <= 53.00,True,,,1496,benign,1.0,0.0,0.0
+2,1,pkt_len_min > 53.00,False,protocol,11.5,3208,tcp_flood,0.0153,0.4947,0.49
+3,2,pkt_len_min > 53.00 & protocol <= 11.50,True,,,1636,tcp_flood,0.03,0.97,0.0
+4,2,pkt_len_min > 53.00 & protocol > 11.50,True,,,1572,udpflood,0.0,0.0,1.0

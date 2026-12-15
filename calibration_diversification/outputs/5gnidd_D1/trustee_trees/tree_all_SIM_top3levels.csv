@@ -1,0 +1,8 @@
+node,depth,path,is_leaf,split_feature,threshold,samples,majority,p_benign,p_httpflood,p_icmpflood,p_slowratedos,p_synflood,p_udpflood
+0,0,root,False,SrcWin,56481.0,8066,benign,0.2061,0.1972,0.0306,0.1891,0.193,0.184
+1,1,SrcWin <= 56481.00,True,,,1552,synflood,0.0,0.0,0.0,0.0,1.0,0.0
+2,1,SrcWin > 56481.00,False,SrcWin,64122.5,6514,benign,0.2551,0.2442,0.0379,0.2341,0.0008,0.2278
+3,2,SrcWin > 56481.00 & SrcWin <= 64122.50,False,TcpRtt,0.006720999954268336,4971,benign,0.3343,0.3164,0.0497,0.0,0.001,0.2985
+4,3,SrcWin > 56481.00 & SrcWin <= 64122.50 & TcpRtt <= 0.01,False,sMeanPktSz,41.875,3412,benign,0.4871,0.0041,0.0724,0.0,0.0015,0.4349
+29,3,SrcWin > 56481.00 & SrcWin <= 64122.50 & TcpRtt > 0.01,True,,,1559,httpflood,0.0,1.0,0.0,0.0,0.0,0.0
+30,2,SrcWin > 56481.00 & SrcWin > 64122.50,True,,,1543,slowratedos,0.0,0.0117,0.0,0.9883,0.0,0.0

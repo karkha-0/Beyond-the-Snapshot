@@ -1,0 +1,57 @@
+sniff,target,metric,value
+PortSniff,tcp_flood,Background Ports In Mal Class,200000.0
+PortSniff,tcp_flood,Null Ports in Mal Class,0.0
+PortSniff,tcp_flood,Empty Ports in Mal Class,0.0
+PortSniff,tcp_flood,Background Ports In Mal Class Percentage,1.0
+PortSniff,tcp_flood,"Background, Null & Empty Ports in Mal Class",200000.0
+PortSniff,tcp_flood,"Background, Null & Empty Ports in Mal Class Percentage",1.0
+BackwardPacketsSniff,tcp_flood,Percentage of Flows with Zero Backwards Packets,0.0
+BackwardPacketsSniff,tcp_flood,Total Number of Flows with Zero Backwards Packets,200000.0
+CosineSniff,tcp_flood,Cosine Weighted Average,0.5034386733106881
+CosineSniff,tcp_flood,Largest Cluster Percentage,0.9897132005134608
+CosineSniff,tcp_flood,n_clusters,2.0
+CosineSniff,tcp_flood,mean_share_pairs_above_cosine_0.95,0.5375
+NearestNeighboursSniff,tcp_flood,Mislabelled,0.0
+NearestNeighboursSniff,tcp_flood,Attack flows scored,200000.0
+NearestNeighboursSniff,tcp_flood,Percentage,0.0
+SingleFeatureEfficacySniff,tcp_flood,max_single_feature_F1,1.0
+SingleFeatureEfficacySniff,tcp_flood,n_features_F1_ge_0.99,9.0
+SingleFeatureEfficacySniff,tcp_flood,n_features_F1_ge_0.95,19.0
+SingleFeatureEfficacySniff,tcp_flood,F1[totlen_bwd_pkts],1.0
+SingleFeatureEfficacySniff,tcp_flood,F1[subflow_bwd_byts],1.0
+SingleFeatureEfficacySniff,tcp_flood,F1[bwd_pkt_len_max],1.0
+SingleFeatureEfficacySniff,tcp_flood,F1[pkt_len_max],1.0
+SingleFeatureEfficacySniff,tcp_flood,F1[bwd_seg_size_avg],0.9999497587458099
+SingleFeatureEfficacySniff,tcp_flood,F1[bwd_pkt_len_mean],0.9999497587458099
+SingleFeatureEfficacySniff,tcp_flood,F1[pkt_size_avg],0.9997487933850597
+SingleFeatureEfficacySniff,tcp_flood,F1[pkt_len_mean],0.999685991762682
+SingleFeatureEfficacySniff,tcp_flood,F1[dst_port],0.998480181778763
+SingleFeatureEfficacySniff,tcp_flood,F1[fwd_pkt_len_max],0.986132218025909
+PortSniff,udp_flood,Background Ports In Mal Class,200000.0
+PortSniff,udp_flood,Null Ports in Mal Class,0.0
+PortSniff,udp_flood,Empty Ports in Mal Class,0.0
+PortSniff,udp_flood,Background Ports In Mal Class Percentage,1.0
+PortSniff,udp_flood,"Background, Null & Empty Ports in Mal Class",200000.0
+PortSniff,udp_flood,"Background, Null & Empty Ports in Mal Class Percentage",1.0
+BackwardPacketsSniff,udp_flood,Percentage of Flows with Zero Backwards Packets,0.0
+BackwardPacketsSniff,udp_flood,Total Number of Flows with Zero Backwards Packets,200000.0
+CosineSniff,udp_flood,Cosine Weighted Average,0.5212036682801339
+CosineSniff,udp_flood,Largest Cluster Percentage,0.9897282727471407
+CosineSniff,udp_flood,n_clusters,2.0
+CosineSniff,udp_flood,mean_share_pairs_above_cosine_0.95,0.539
+NearestNeighboursSniff,udp_flood,Mislabelled,0.0
+NearestNeighboursSniff,udp_flood,Attack flows scored,200000.0
+NearestNeighboursSniff,udp_flood,Percentage,0.0
+SingleFeatureEfficacySniff,udp_flood,max_single_feature_F1,1.0
+SingleFeatureEfficacySniff,udp_flood,n_features_F1_ge_0.99,22.0
+SingleFeatureEfficacySniff,udp_flood,n_features_F1_ge_0.95,32.0
+SingleFeatureEfficacySniff,udp_flood,F1[totlen_bwd_pkts],1.0
+SingleFeatureEfficacySniff,udp_flood,F1[subflow_bwd_byts],1.0
+SingleFeatureEfficacySniff,udp_flood,F1[dst_port],1.0
+SingleFeatureEfficacySniff,udp_flood,F1[bwd_pkt_len_max],1.0
+SingleFeatureEfficacySniff,udp_flood,F1[pkt_len_max],1.0
+SingleFeatureEfficacySniff,udp_flood,F1[fwd_pkt_len_min],1.0
+SingleFeatureEfficacySniff,udp_flood,F1[pkt_len_min],1.0
+SingleFeatureEfficacySniff,udp_flood,F1[bwd_pkt_len_min],1.0
+SingleFeatureEfficacySniff,udp_flood,F1[pkt_size_avg],0.9999748793776922
+SingleFeatureEfficacySniff,udp_flood,F1[bwd_seg_size_avg],0.9999748793776922

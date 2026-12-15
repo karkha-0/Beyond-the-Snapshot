@@ -1,0 +1,4 @@
+,count,pct_of_total
+benign,967524,16.86
+tcp_flood,4389462,76.5
+udp_flood,381073,6.64

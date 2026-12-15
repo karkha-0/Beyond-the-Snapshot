@@ -1,0 +1,10 @@
+feature,cls,tv
+cwr_flag_count,tcp_flood,0.11939999999999998
+bwd_psh_flags,tcp_flood,0.11824999999999998
+bwd_urg_flags,tcp_flood,0.11055000000000001
+bwd_psh_flags,benign,0.021050000000000006
+cwr_flag_count,benign,0.0
+bwd_urg_flags,benign,0.0
+bwd_psh_flags,udpflood,0.0
+bwd_urg_flags,udpflood,0.0
+cwr_flag_count,udpflood,0.0

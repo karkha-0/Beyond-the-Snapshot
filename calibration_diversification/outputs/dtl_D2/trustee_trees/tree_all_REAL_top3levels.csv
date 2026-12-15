@@ -1,0 +1,6 @@
+node,depth,path,is_leaf,split_feature,threshold,samples,majority,p_benign,p_tcp_flood,p_udpflood
+0,0,root,False,dst_port,66.5,4704,tcp_flood,0.3284,0.3374,0.3342
+1,1,dst_port <= 66.50,True,,,1572,udpflood,0.0,0.0,1.0
+2,1,dst_port > 66.50,False,dst_port,261.5,3132,tcp_flood,0.4933,0.5067,0.0
+3,2,dst_port > 66.50 & dst_port <= 261.50,True,,,1591,tcp_flood,0.0025,0.9975,0.0
+4,2,dst_port > 66.50 & dst_port > 261.50,True,,,1541,benign,1.0,0.0,0.0

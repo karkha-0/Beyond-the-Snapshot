@@ -9,6 +9,7 @@ The two real reference datasets are not redistributed here. Download them from t
 - Build: `python3 make_r1_dos_only.py Encoded.csv Encoded_DoS_only.csv`
 
   Removes the three port-scan classes (TCPConnectScan, SYNScan, UDPScan) and copies every other line unchanged.
+- File used by the audit in `calibration_diversification/`: `BTS1_BTS2_fields_preserved.zip` -> `BTS1_BTS2_fields_preserved.csv` (MD5 `647518874f59149426dae33f213ca32c`), placed in this folder. The notebook derives `BTS1_BTS2_ports_mapped.csv` from it on first run.
 
 | Output | Rows | MD5 |
 |---|---|---|

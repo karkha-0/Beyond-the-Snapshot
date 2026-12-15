@@ -1,0 +1,33 @@
+{
+ "classcnt": {
+  "benign": 967524,
+  "tcp_flood": 4389462,
+  "udp_flood": 381073
+ },
+ "bgcnt": {
+  "benign": 2447,
+  "tcp_flood": 4389462,
+  "udp_flood": 381073
+ },
+ "zerobwd": {
+  "benign": 0,
+  "tcp_flood": 0,
+  "udp_flood": 0
+ },
+ "total": 5738059,
+ "n_dup": 27079,
+ "dup_rate": 0.004719191629085724,
+ "dead_allnan": [],
+ "dead_const": [
+  "fwd_psh_flags",
+  "fwd_urg_flags",
+  "fwd_byts_b_avg",
+  "fwd_pkts_b_avg",
+  "fwd_blk_rate_avg",
+  "bwd_byts_b_avg",
+  "bwd_pkts_b_avg",
+  "bwd_blk_rate_avg",
+  "init_fwd_win_byts",
+  "fwd_seg_size_min"
+ ]
+}

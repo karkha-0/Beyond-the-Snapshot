@@ -1,0 +1,141 @@
+sniff,target,metric,value
+PortSniff,UDPFlood,Background Ports In Mal Class,0.0
+PortSniff,UDPFlood,Null Ports in Mal Class,0.0
+PortSniff,UDPFlood,Empty Ports in Mal Class,0.0
+PortSniff,UDPFlood,Background Ports In Mal Class Percentage,0.0
+PortSniff,UDPFlood,"Background, Null & Empty Ports in Mal Class",0.0
+PortSniff,UDPFlood,"Background, Null & Empty Ports in Mal Class Percentage",0.0
+BackwardPacketsSniff,UDPFlood,Percentage of Flows with Zero Backwards Packets,1.0
+BackwardPacketsSniff,UDPFlood,Total Number of Flows with Zero Backwards Packets,50000.0
+CosineSniff,UDPFlood,Cosine Weighted Average,0.999952487090241
+CosineSniff,UDPFlood,Largest Cluster Percentage,0.999989999699991
+CosineSniff,UDPFlood,n_clusters,2.0
+CosineSniff,UDPFlood,mean_share_pairs_above_cosine_0.95,1.0
+NearestNeighboursSniff,UDPFlood,Mislabelled,40.0
+NearestNeighboursSniff,UDPFlood,Attack flows scored,50000.0
+NearestNeighboursSniff,UDPFlood,Percentage,0.0008
+SingleFeatureEfficacySniff,UDPFlood,max_single_feature_F1,0.9394879269683705
+SingleFeatureEfficacySniff,UDPFlood,n_features_F1_ge_0.99,0.0
+SingleFeatureEfficacySniff,UDPFlood,n_features_F1_ge_0.95,0.0
+SingleFeatureEfficacySniff,UDPFlood,F1[IdleTime],0.9394879269683705
+SingleFeatureEfficacySniff,UDPFlood,F1[Offset],0.7152286926988595
+SingleFeatureEfficacySniff,UDPFlood,F1[sMeanPktSz],0.6691874875077949
+SingleFeatureEfficacySniff,UDPFlood,F1[TotBytes],0.6691874875077949
+SingleFeatureEfficacySniff,UDPFlood,F1[sTtl],0.6691215975380889
+SingleFeatureEfficacySniff,UDPFlood,F1[SrcBytes],0.6690557013964951
+SingleFeatureEfficacySniff,UDPFlood,F1[sHops],0.66183564219232
+SingleFeatureEfficacySniff,UDPFlood,F1[State],0.6135289086830937
+SingleFeatureEfficacySniff,UDPFlood,F1[Sport],0.5980783141904042
+SingleFeatureEfficacySniff,UDPFlood,F1[SrcPkts],0.5921557992173907
+PortSniff,HTTPFlood,Background Ports In Mal Class,50000.0
+PortSniff,HTTPFlood,Null Ports in Mal Class,0.0
+PortSniff,HTTPFlood,Empty Ports in Mal Class,0.0
+PortSniff,HTTPFlood,Background Ports In Mal Class Percentage,1.0
+PortSniff,HTTPFlood,"Background, Null & Empty Ports in Mal Class",50000.0
+PortSniff,HTTPFlood,"Background, Null & Empty Ports in Mal Class Percentage",1.0
+BackwardPacketsSniff,HTTPFlood,Percentage of Flows with Zero Backwards Packets,0.1198
+BackwardPacketsSniff,HTTPFlood,Total Number of Flows with Zero Backwards Packets,50000.0
+CosineSniff,HTTPFlood,Cosine Weighted Average,0.9979608825975914
+CosineSniff,HTTPFlood,Largest Cluster Percentage,0.999849995499865
+CosineSniff,HTTPFlood,n_clusters,2.0
+CosineSniff,HTTPFlood,mean_share_pairs_above_cosine_0.95,0.9984999999999999
+NearestNeighboursSniff,HTTPFlood,Mislabelled,3.0
+NearestNeighboursSniff,HTTPFlood,Attack flows scored,50000.0
+NearestNeighboursSniff,HTTPFlood,Percentage,6e-05
+SingleFeatureEfficacySniff,HTTPFlood,max_single_feature_F1,1.0
+SingleFeatureEfficacySniff,HTTPFlood,n_features_F1_ge_0.99,7.0
+SingleFeatureEfficacySniff,HTTPFlood,n_features_F1_ge_0.95,12.0
+SingleFeatureEfficacySniff,HTTPFlood,F1[dTtl],1.0
+SingleFeatureEfficacySniff,HTTPFlood,F1[dHops],1.0
+SingleFeatureEfficacySniff,HTTPFlood,F1[Dport],0.999899999984
+SingleFeatureEfficacySniff,HTTPFlood,F1[SynAck],0.9972999930879823
+SingleFeatureEfficacySniff,HTTPFlood,F1[TcpRtt],0.9955499950938695
+SingleFeatureEfficacySniff,HTTPFlood,F1[AckDat],0.9945999965439978
+SingleFeatureEfficacySniff,HTTPFlood,F1[SrcBytes],0.9904499277775789
+SingleFeatureEfficacySniff,HTTPFlood,F1[TotBytes],0.9878999940709972
+SingleFeatureEfficacySniff,HTTPFlood,F1[Proto],0.9848967805977522
+SingleFeatureEfficacySniff,HTTPFlood,F1[sMeanPktSz],0.9848499935991223
+PortSniff,SlowrateDoS,Background Ports In Mal Class,50000.0
+PortSniff,SlowrateDoS,Null Ports in Mal Class,0.0
+PortSniff,SlowrateDoS,Empty Ports in Mal Class,0.0
+PortSniff,SlowrateDoS,Background Ports In Mal Class Percentage,1.0
+PortSniff,SlowrateDoS,"Background, Null & Empty Ports in Mal Class",50000.0
+PortSniff,SlowrateDoS,"Background, Null & Empty Ports in Mal Class Percentage",1.0
+BackwardPacketsSniff,SlowrateDoS,Percentage of Flows with Zero Backwards Packets,0.00266
+BackwardPacketsSniff,SlowrateDoS,Total Number of Flows with Zero Backwards Packets,50000.0
+CosineSniff,SlowrateDoS,Cosine Weighted Average,0.9999426315861955
+CosineSniff,SlowrateDoS,Largest Cluster Percentage,0.999869996099883
+CosineSniff,SlowrateDoS,n_clusters,2.0
+CosineSniff,SlowrateDoS,mean_share_pairs_above_cosine_0.95,0.9285
+NearestNeighboursSniff,SlowrateDoS,Mislabelled,5.0
+NearestNeighboursSniff,SlowrateDoS,Attack flows scored,50000.0
+NearestNeighboursSniff,SlowrateDoS,Percentage,0.0001
+SingleFeatureEfficacySniff,SlowrateDoS,max_single_feature_F1,0.999899999984
+SingleFeatureEfficacySniff,SlowrateDoS,n_features_F1_ge_0.99,11.0
+SingleFeatureEfficacySniff,SlowrateDoS,n_features_F1_ge_0.95,18.0
+SingleFeatureEfficacySniff,SlowrateDoS,F1[Dport],0.999899999984
+SingleFeatureEfficacySniff,SlowrateDoS,F1[dTtl],0.9987499961718633
+SingleFeatureEfficacySniff,SlowrateDoS,F1[dHops],0.9987499961718633
+SingleFeatureEfficacySniff,SlowrateDoS,F1[DstBytes],0.996699999967
+SingleFeatureEfficacySniff,SlowrateDoS,F1[TotBytes],0.9966499955696191
+SingleFeatureEfficacySniff,SlowrateDoS,F1[TcpRtt],0.996049999990125
+SingleFeatureEfficacySniff,SlowrateDoS,F1[SynAck],0.9959499982888742
+SingleFeatureEfficacySniff,SlowrateDoS,F1[SrcBytes],0.9956999965169973
+SingleFeatureEfficacySniff,SlowrateDoS,F1[sMeanPktSz],0.9955999992959998
+SingleFeatureEfficacySniff,SlowrateDoS,F1[dMeanPktSz],0.995049995532621
+PortSniff,SYNFlood,Background Ports In Mal Class,9721.0
+PortSniff,SYNFlood,Null Ports in Mal Class,0.0
+PortSniff,SYNFlood,Empty Ports in Mal Class,0.0
+PortSniff,SYNFlood,Background Ports In Mal Class Percentage,1.0
+PortSniff,SYNFlood,"Background, Null & Empty Ports in Mal Class",9721.0
+PortSniff,SYNFlood,"Background, Null & Empty Ports in Mal Class Percentage",1.0
+BackwardPacketsSniff,SYNFlood,Percentage of Flows with Zero Backwards Packets,0.14247505400678942
+BackwardPacketsSniff,SYNFlood,Total Number of Flows with Zero Backwards Packets,9721.0
+CosineSniff,SYNFlood,Cosine Weighted Average,0.999474126018029
+CosineSniff,SYNFlood,Largest Cluster Percentage,0.9999832546300947
+CosineSniff,SYNFlood,n_clusters,2.0
+CosineSniff,SYNFlood,mean_share_pairs_above_cosine_0.95,0.9995
+NearestNeighboursSniff,SYNFlood,Mislabelled,0.0
+NearestNeighboursSniff,SYNFlood,Attack flows scored,9721.0
+NearestNeighboursSniff,SYNFlood,Percentage,0.0
+SingleFeatureEfficacySniff,SYNFlood,max_single_feature_F1,1.0
+SingleFeatureEfficacySniff,SYNFlood,n_features_F1_ge_0.99,4.0
+SingleFeatureEfficacySniff,SYNFlood,n_features_F1_ge_0.95,14.0
+SingleFeatureEfficacySniff,SYNFlood,F1[TotBytes],1.0
+SingleFeatureEfficacySniff,SYNFlood,F1[Dport],0.9997010302192266
+SingleFeatureEfficacySniff,SYNFlood,F1[SrcBytes],0.9994022974516974
+SingleFeatureEfficacySniff,SYNFlood,F1[sMeanPktSz],0.9991038013260198
+SingleFeatureEfficacySniff,SYNFlood,F1[SrcWin],0.9717748605588719
+SingleFeatureEfficacySniff,SYNFlood,F1[Proto],0.9558787687954047
+SingleFeatureEfficacySniff,SYNFlood,F1[dHops],0.955281775129546
+SingleFeatureEfficacySniff,SYNFlood,F1[DstWin],0.955281775129546
+SingleFeatureEfficacySniff,SYNFlood,F1[DstBytes],0.955281775129546
+SingleFeatureEfficacySniff,SYNFlood,F1[dMeanPktSz],0.955281775129546
+PortSniff,ICMPFlood,Background Ports In Mal Class,0.0
+PortSniff,ICMPFlood,Null Ports in Mal Class,0.0
+PortSniff,ICMPFlood,Empty Ports in Mal Class,0.0
+PortSniff,ICMPFlood,Background Ports In Mal Class Percentage,0.0
+PortSniff,ICMPFlood,"Background, Null & Empty Ports in Mal Class",0.0
+PortSniff,ICMPFlood,"Background, Null & Empty Ports in Mal Class Percentage",0.0
+BackwardPacketsSniff,ICMPFlood,Percentage of Flows with Zero Backwards Packets,0.0008658008658008658
+BackwardPacketsSniff,ICMPFlood,Total Number of Flows with Zero Backwards Packets,1155.0
+CosineSniff,ICMPFlood,Cosine Weighted Average,0.999929818317708
+CosineSniff,ICMPFlood,Largest Cluster Percentage,0.9999804504222709
+CosineSniff,ICMPFlood,n_clusters,2.0
+CosineSniff,ICMPFlood,mean_share_pairs_above_cosine_0.95,1.0
+NearestNeighboursSniff,ICMPFlood,Mislabelled,1.0
+NearestNeighboursSniff,ICMPFlood,Attack flows scored,1155.0
+NearestNeighboursSniff,ICMPFlood,Percentage,0.0008658008658008658
+SingleFeatureEfficacySniff,ICMPFlood,max_single_feature_F1,1.0
+SingleFeatureEfficacySniff,ICMPFlood,n_features_F1_ge_0.99,11.0
+SingleFeatureEfficacySniff,ICMPFlood,n_features_F1_ge_0.95,12.0
+SingleFeatureEfficacySniff,ICMPFlood,F1[Dport],1.0
+SingleFeatureEfficacySniff,ICMPFlood,F1[dTtl],1.0
+SingleFeatureEfficacySniff,ICMPFlood,F1[dHops],1.0
+SingleFeatureEfficacySniff,ICMPFlood,F1[DstBytes],1.0
+SingleFeatureEfficacySniff,ICMPFlood,F1[dMeanPktSz],1.0
+SingleFeatureEfficacySniff,ICMPFlood,F1[Dur],0.990380236562247
+SingleFeatureEfficacySniff,ICMPFlood,F1[Sum],0.990380236562247
+SingleFeatureEfficacySniff,ICMPFlood,F1[Max],0.990380236562247
+SingleFeatureEfficacySniff,ICMPFlood,F1[RunTime],0.990380236562247
+SingleFeatureEfficacySniff,ICMPFlood,F1[Mean],0.990380236562247

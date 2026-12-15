@@ -1,0 +1,13 @@
+expert,feature_set,domain,n_feat,fidelity,top1,top1_modal,top3_features
+RF,behavioral,REAL,32,0.981,0.318,AckDat,"AckDat, sMeanPktSz, tcp"
+RF,behavioral,SIM,32,0.997,0.248,TcpRtt,"TcpRtt, tcp, sMeanPktSz"
+RF,all,REAL,91,0.999,0.431,SrcWin,"SrcWin, AckDat, Offset"
+RF,all,SIM,91,0.996,0.485,SrcWin,"SrcWin, sMeanPktSz, DstTCPBase"
+MLP,behavioral,REAL,32,0.999,0.382,AckDat,"AckDat, udp, sMeanPktSz"
+MLP,behavioral,SIM,32,0.997,0.29,udp,"udp, DstBytes, sMeanPktSz"
+MLP,all,REAL,91,0.999,0.421,SrcWin,"SrcWin, Offset, AckDat"
+MLP,all,SIM,91,0.999,0.473,SrcWin,"SrcWin, udp, sMeanPktSz"
+GB,behavioral,REAL,32,0.995,0.387,AckDat,"AckDat, sMeanPktSz, tcp"
+GB,behavioral,SIM,32,0.997,0.245,TcpRtt,"TcpRtt, tcp, sMeanPktSz"
+GB,all,REAL,91,0.999,0.428,SrcWin,"SrcWin, Offset, TcpRtt"
+GB,all,SIM,91,0.998,0.479,SrcWin,"SrcWin, DstTCPBase, sMeanPktSz"

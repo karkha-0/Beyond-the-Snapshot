@@ -1,0 +1,7 @@
+|--- pkt_len_min <= 51.50
+|   |--- weights: [1472.00, 0.00, 0.00] class: benign
+|--- pkt_len_min >  51.50
+|   |--- protocol <= 11.50
+|   |   |--- weights: [44.00, 1609.00, 0.00] class: tcp_flood
+|   |--- protocol >  11.50
+|   |   |--- weights: [0.00, 0.00, 1579.00] class: udpflood

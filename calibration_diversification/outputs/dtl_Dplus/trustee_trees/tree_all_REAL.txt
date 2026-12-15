@@ -1,0 +1,7 @@
+|--- dst_port <= 66.50
+|   |--- weights: [0.00, 0.00, 1572.00] class: udpflood
+|--- dst_port >  66.50
+|   |--- dst_port <= 261.50
+|   |   |--- weights: [4.00, 1587.00, 0.00] class: tcp_flood
+|   |--- dst_port >  261.50
+|   |   |--- weights: [1541.00, 0.00, 0.00] class: benign

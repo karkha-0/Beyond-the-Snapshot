@@ -1,0 +1,55 @@
+|--- AckDat <= 0.00
+|   |--- tcp <= 0.50
+|   |   |--- sMeanPktSz <= 238.75
+|   |   |   |--- sMeanPktSz <= 41.83
+|   |   |   |   |--- ECO <= 0.50
+|   |   |   |   |   |--- weights: [3.00, 0.00, 0.00, 0.00, 0.00, 306.00] class: udpflood
+|   |   |   |   |--- ECO >  0.50
+|   |   |   |   |   |--- weights: [0.00, 0.00, 88.00, 0.00, 0.00, 0.00] class: icmpflood
+|   |   |   |--- sMeanPktSz >  41.83
+|   |   |   |   |--- TotBytes <= 42.50
+|   |   |   |   |   |--- weights: [713.00, 0.00, 2.00, 0.00, 0.00, 0.00] class: benign
+|   |   |   |   |--- TotBytes >  42.50
+|   |   |   |   |   |--- sMeanPktSz <= 44.50
+|   |   |   |   |   |   |--- ECO <= 0.50
+|   |   |   |   |   |   |   |--- sMeanPktSz <= 42.17
+|   |   |   |   |   |   |   |   |--- weights: [109.00, 0.00, 0.00, 0.00, 0.00, 56.00] class: benign
+|   |   |   |   |   |   |   |--- sMeanPktSz >  42.17
+|   |   |   |   |   |   |   |   |--- weights: [0.00, 0.00, 0.00, 0.00, 0.00, 273.00] class: udpflood
+|   |   |   |   |   |   |--- ECO >  0.50
+|   |   |   |   |   |   |   |--- weights: [0.00, 0.00, 117.00, 0.00, 0.00, 0.00] class: icmpflood
+|   |   |   |   |   |--- sMeanPktSz >  44.50
+|   |   |   |   |   |   |--- SrcRate <= 0.21
+|   |   |   |   |   |   |   |--- weights: [415.00, 0.00, 0.00, 0.00, 0.00, 12.00] class: benign
+|   |   |   |   |   |   |--- SrcRate >  0.21
+|   |   |   |   |   |   |   |--- weights: [33.00, 0.00, 0.00, 0.00, 0.00, 53.00] class: udpflood
+|   |   |--- sMeanPktSz >  238.75
+|   |   |   |--- sMeanPktSz <= 474.50
+|   |   |   |   |--- weights: [14.00, 0.00, 0.00, 0.00, 0.00, 848.00] class: udpflood
+|   |   |   |--- sMeanPktSz >  474.50
+|   |   |   |   |--- weights: [93.00, 0.00, 0.00, 0.00, 0.00, 0.00] class: benign
+|   |--- tcp >  0.50
+|   |   |--- TotBytes <= 188.50
+|   |   |   |--- weights: [0.00, 4.00, 0.00, 0.00, 1584.00, 0.00] class: synflood
+|   |   |--- TotBytes >  188.50
+|   |   |   |--- weights: [54.00, 15.00, 0.00, 22.00, 0.00, 0.00] class: benign
+|--- AckDat >  0.00
+|   |--- SrcPkts <= 5.50
+|   |   |--- TotBytes <= 170.50
+|   |   |   |--- weights: [5.00, 75.00, 0.00, 9.00, 0.00, 0.00] class: httpflood
+|   |   |--- TotBytes >  170.50
+|   |   |   |--- SynAck <= 0.01
+|   |   |   |   |--- weights: [0.00, 69.00, 0.00, 1406.00, 0.00, 0.00] class: slowratedos
+|   |   |   |--- SynAck >  0.01
+|   |   |   |   |--- weights: [29.00, 0.00, 0.00, 1.00, 0.00, 0.00] class: benign
+|   |--- SrcPkts >  5.50
+|   |   |--- SynAck <= 0.01
+|   |   |   |--- SrcRate <= 1.62
+|   |   |   |   |--- sMeanPktSz <= 86.33
+|   |   |   |   |   |--- weights: [0.00, 6.00, 0.00, 0.00, 0.00, 0.00] class: httpflood
+|   |   |   |   |--- sMeanPktSz >  86.33
+|   |   |   |   |   |--- weights: [0.00, 1.00, 0.00, 115.00, 0.00, 0.00] class: slowratedos
+|   |   |   |--- SrcRate >  1.62
+|   |   |   |   |--- weights: [0.00, 1383.00, 0.00, 6.00, 0.00, 0.00] class: httpflood
+|   |   |--- SynAck >  0.01
+|   |   |   |--- weights: [147.00, 0.00, 0.00, 0.00, 0.00, 0.00] class: benign

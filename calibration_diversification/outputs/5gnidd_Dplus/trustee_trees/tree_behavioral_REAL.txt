@@ -1,0 +1,49 @@
+|--- udp <= 0.50
+|   |--- AckDat <= 0.01
+|   |   |--- tcp <= 0.50
+|   |   |   |--- sMeanPktSz <= 53.00
+|   |   |   |   |--- weights: [0.00, 0.00, 236.00, 0.00, 0.00, 0.00] class: icmpflood
+|   |   |   |--- sMeanPktSz >  53.00
+|   |   |   |   |--- weights: [122.00, 0.00, 0.00, 0.00, 0.00, 0.00] class: benign
+|   |   |--- tcp >  0.50
+|   |   |   |--- weights: [34.00, 0.00, 0.00, 2.00, 1604.00, 0.00] class: synflood
+|   |--- AckDat >  0.01
+|   |   |--- AckDat <= 0.01
+|   |   |   |--- dMeanPktSz <= 313.40
+|   |   |   |   |--- TotBytes <= 137.00
+|   |   |   |   |   |--- sMeanPktSz <= 33.00
+|   |   |   |   |   |   |--- SynAck <= 0.00
+|   |   |   |   |   |   |   |--- weights: [0.00, 6.00, 0.00, 0.00, 0.00, 0.00] class: httpflood
+|   |   |   |   |   |   |--- SynAck >  0.00
+|   |   |   |   |   |   |   |--- AckDat <= 0.01
+|   |   |   |   |   |   |   |   |--- weights: [0.00, 1.00, 0.00, 67.00, 0.00, 0.00] class: slowratedos
+|   |   |   |   |   |   |   |--- AckDat >  0.01
+|   |   |   |   |   |   |   |   |--- weights: [0.00, 11.00, 0.00, 27.00, 0.00, 0.00] class: slowratedos
+|   |   |   |   |   |--- sMeanPktSz >  33.00
+|   |   |   |   |   |   |--- weights: [1.00, 49.00, 0.00, 0.00, 0.00, 0.00] class: httpflood
+|   |   |   |   |--- TotBytes >  137.00
+|   |   |   |   |   |--- weights: [0.00, 11.00, 0.00, 1123.00, 0.00, 0.00] class: slowratedos
+|   |   |   |--- dMeanPktSz >  313.40
+|   |   |   |   |--- SrcRate <= 4.57
+|   |   |   |   |   |--- weights: [0.00, 37.00, 0.00, 0.00, 0.00, 0.00] class: httpflood
+|   |   |   |   |--- SrcRate >  4.57
+|   |   |   |   |   |--- weights: [9.00, 3.00, 0.00, 0.00, 0.00, 0.00] class: benign
+|   |   |--- AckDat >  0.01
+|   |   |   |--- sMeanPktSz <= 66.17
+|   |   |   |   |--- weights: [2.00, 933.00, 0.00, 1.00, 0.00, 0.00] class: httpflood
+|   |   |   |--- sMeanPktSz >  66.17
+|   |   |   |   |--- Load <= 3865.33
+|   |   |   |   |   |--- weights: [0.00, 5.00, 0.00, 273.00, 0.00, 0.00] class: slowratedos
+|   |   |   |   |--- Load >  3865.33
+|   |   |   |   |   |--- weights: [8.00, 473.00, 0.00, 17.00, 0.00, 0.00] class: httpflood
+|--- udp >  0.50
+|   |--- sMeanPktSz <= 51.00
+|   |   |--- Min <= 2.57
+|   |   |   |--- weights: [0.00, 0.00, 0.00, 0.00, 0.00, 1416.00] class: udpflood
+|   |   |--- Min >  2.57
+|   |   |   |--- Min <= 2.88
+|   |   |   |   |--- weights: [436.00, 0.00, 0.00, 0.00, 0.00, 506.00] class: udpflood
+|   |   |   |--- Min >  2.88
+|   |   |   |   |--- weights: [0.00, 0.00, 0.00, 0.00, 0.00, 207.00] class: udpflood
+|   |--- sMeanPktSz >  51.00
+|   |   |--- weights: [446.00, 0.00, 0.00, 0.00, 0.00, 0.00] class: benign

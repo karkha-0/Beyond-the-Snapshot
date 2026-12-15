@@ -1,0 +1,14 @@
+node,depth,path,is_leaf,split_feature,threshold,samples,majority,p_benign,p_httpflood,p_icmpflood,p_slowratedos,p_synflood,p_udpflood
+0,0,root,False,udp,0.5,8066,udpflood,0.1312,0.1896,0.0293,0.1872,0.1989,0.2639
+1,1,udp <= 0.50,False,AckDat,0.005249499808996916,5055,synflood,0.0348,0.3025,0.0467,0.2987,0.3173,0.0
+2,2,udp <= 0.50 & AckDat <= 0.01,False,tcp,0.5,1998,synflood,0.0781,0.0,0.1181,0.001,0.8028,0.0
+3,3,udp <= 0.50 & AckDat <= 0.01 & tcp <= 0.50,False,sMeanPktSz,53.0,358,icmpflood,0.3408,0.0,0.6592,0.0,0.0,0.0
+6,3,udp <= 0.50 & AckDat <= 0.01 & tcp > 0.50,True,,,1640,synflood,0.0207,0.0,0.0,0.0012,0.978,0.0
+7,2,udp <= 0.50 & AckDat > 0.01,False,AckDat,0.014692999888211489,3057,httpflood,0.0065,0.5002,0.0,0.4933,0.0,0.0
+8,3,udp <= 0.50 & AckDat > 0.01 & AckDat <= 0.01,False,dMeanPktSz,313.4038391113281,1345,slowratedos,0.0074,0.0877,0.0,0.9048,0.0,0.0
+21,3,udp <= 0.50 & AckDat > 0.01 & AckDat > 0.01,False,sMeanPktSz,66.16666793823242,1712,httpflood,0.0058,0.8242,0.0,0.17,0.0,0.0
+26,1,udp > 0.50,False,sMeanPktSz,51.0,3011,udpflood,0.2929,0.0,0.0,0.0,0.0,0.7071
+27,2,udp > 0.50 & sMeanPktSz <= 51.00,False,Min,2.567281484603882,2565,udpflood,0.17,0.0,0.0,0.0,0.0,0.83
+28,3,udp > 0.50 & sMeanPktSz <= 51.00 & Min <= 2.57,True,,,1416,udpflood,0.0,0.0,0.0,0.0,0.0,1.0
+29,3,udp > 0.50 & sMeanPktSz <= 51.00 & Min > 2.57,False,Min,2.8787920475006104,1149,udpflood,0.3795,0.0,0.0,0.0,0.0,0.6205
+32,2,udp > 0.50 & sMeanPktSz > 51.00,True,,,446,benign,1.0,0.0,0.0,0.0,0.0,0.0

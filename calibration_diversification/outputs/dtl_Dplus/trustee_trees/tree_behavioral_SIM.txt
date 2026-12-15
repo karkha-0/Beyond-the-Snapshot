@@ -1,0 +1,34 @@
+|--- protocol <= 11.50
+|   |--- flow_iat_min <= 6500.50
+|   |   |--- weights: [579.00, 2.00, 0.00] class: benign
+|   |--- flow_iat_min >  6500.50
+|   |   |--- weights: [36.00, 1491.00, 0.00] class: tcp_flood
+|--- protocol >  11.50
+|   |--- fwd_pkt_len_std <= 0.22
+|   |   |--- bwd_pkt_len_min <= 271.00
+|   |   |   |--- pkt_len_mean <= 13.50
+|   |   |   |   |--- weights: [0.00, 0.00, 44.00] class: udpflood
+|   |   |   |--- pkt_len_mean >  13.50
+|   |   |   |   |--- flow_byts_s <= 54.90
+|   |   |   |   |   |--- flow_duration <= 2277502.00
+|   |   |   |   |   |   |--- fwd_iat_min <= 260000.00
+|   |   |   |   |   |   |   |--- weights: [3.00, 0.00, 0.00] class: benign
+|   |   |   |   |   |   |--- fwd_iat_min >  260000.00
+|   |   |   |   |   |   |   |--- weights: [0.00, 0.00, 47.00] class: udpflood
+|   |   |   |   |   |--- flow_duration >  2277502.00
+|   |   |   |   |   |   |--- fwd_pkt_len_min <= 14.50
+|   |   |   |   |   |   |   |--- weights: [305.00, 0.00, 2.00] class: benign
+|   |   |   |   |   |   |--- fwd_pkt_len_min >  14.50
+|   |   |   |   |   |   |   |--- pkt_len_min <= 20.50
+|   |   |   |   |   |   |   |   |--- weights: [0.00, 0.00, 22.00] class: udpflood
+|   |   |   |   |   |   |   |--- pkt_len_min >  20.50
+|   |   |   |   |   |   |   |   |--- weights: [36.00, 0.00, 0.00] class: benign
+|   |   |   |   |--- flow_byts_s >  54.90
+|   |   |   |   |   |--- weights: [630.00, 0.00, 4.00] class: benign
+|   |   |--- bwd_pkt_len_min >  271.00
+|   |   |   |--- flow_iat_min <= 5732.50
+|   |   |   |   |--- weights: [41.00, 0.00, 0.00] class: benign
+|   |   |   |--- flow_iat_min >  5732.50
+|   |   |   |   |--- weights: [0.00, 0.00, 260.00] class: udpflood
+|   |--- fwd_pkt_len_std >  0.22
+|   |   |--- weights: [3.00, 0.00, 1199.00] class: udpflood

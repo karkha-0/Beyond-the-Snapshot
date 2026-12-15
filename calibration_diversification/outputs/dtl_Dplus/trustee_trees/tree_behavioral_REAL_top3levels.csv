@@ -1,0 +1,8 @@
+node,depth,path,is_leaf,split_feature,threshold,samples,majority,p_benign,p_tcp_flood,p_udpflood
+0,0,root,False,bwd_header_len,14.0,4704,benign,0.3412,0.3295,0.3293
+1,1,bwd_header_len <= 14.00,True,,,1550,udpflood,0.0006,0.0,0.9994
+2,1,bwd_header_len > 14.00,False,fwd_pkt_len_min,346.5,3154,benign,0.5086,0.4914,0.0
+3,2,bwd_header_len > 14.00 & fwd_pkt_len_min <= 346.50,False,bwd_iat_min,86.5,1693,benign,0.9327,0.0673,0.0
+4,3,bwd_header_len > 14.00 & fwd_pkt_len_min <= 346.50 & bwd_iat_min <= 86.50,True,,,1435,benign,0.9979,0.0021,0.0
+5,3,bwd_header_len > 14.00 & fwd_pkt_len_min <= 346.50 & bwd_iat_min > 86.50,False,pkt_size_avg,171.36111450195312,258,benign,0.5698,0.4302,0.0
+10,2,bwd_header_len > 14.00 & fwd_pkt_len_min > 346.50,True,,,1461,tcp_flood,0.0171,0.9829,0.0

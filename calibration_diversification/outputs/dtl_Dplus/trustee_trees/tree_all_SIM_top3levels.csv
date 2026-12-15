@@ -1,0 +1,10 @@
+node,depth,path,is_leaf,split_feature,threshold,samples,majority,p_benign,p_tcp_flood,p_udpflood
+0,0,root,False,fwd_seg_size_min,14.0,4704,benign,0.3425,0.3168,0.3408
+1,1,fwd_seg_size_min <= 14.00,False,fwd_pkt_len_std,0.22360679507255554,2616,udpflood,0.3872,0.0,0.6128
+2,2,fwd_seg_size_min <= 14.00 & fwd_pkt_len_std <= 0.22,False,bwd_pkt_len_min,270.0,1394,benign,0.7267,0.0,0.2733
+3,3,fwd_seg_size_min <= 14.00 & fwd_pkt_len_std <= 0.22 & bwd_pkt_len_min <= 270.00,False,dst_port,283.0,1104,benign,0.8768,0.0,0.1232
+8,3,fwd_seg_size_min <= 14.00 & fwd_pkt_len_std <= 0.22 & bwd_pkt_len_min > 270.00,False,flow_iat_min,5985.0,290,udpflood,0.1552,0.0,0.8448
+11,2,fwd_seg_size_min <= 14.00 & fwd_pkt_len_std > 0.22,True,,,1222,udpflood,0.0,0.0,1.0
+12,1,fwd_seg_size_min > 14.00,False,init_fwd_win_byts,36553.5,2088,tcp_flood,0.2864,0.7136,0.0
+13,2,fwd_seg_size_min > 14.00 & init_fwd_win_byts <= 36553.50,True,,,1507,tcp_flood,0.0113,0.9887,0.0
+14,2,fwd_seg_size_min > 14.00 & init_fwd_win_byts > 36553.50,True,,,581,benign,1.0,0.0,0.0

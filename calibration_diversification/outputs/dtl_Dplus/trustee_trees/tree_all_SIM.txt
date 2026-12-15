@@ -1,0 +1,22 @@
+|--- fwd_seg_size_min <= 14.00
+|   |--- fwd_pkt_len_std <= 0.22
+|   |   |--- bwd_pkt_len_min <= 270.00
+|   |   |   |--- dst_port <= 283.00
+|   |   |   |   |--- flow_iat_min <= 11218.50
+|   |   |   |   |   |--- weights: [126.00, 0.00, 0.00] class: benign
+|   |   |   |   |--- flow_iat_min >  11218.50
+|   |   |   |   |   |--- weights: [1.00, 0.00, 126.00] class: udpflood
+|   |   |   |--- dst_port >  283.00
+|   |   |   |   |--- weights: [841.00, 0.00, 10.00] class: benign
+|   |   |--- bwd_pkt_len_min >  270.00
+|   |   |   |--- flow_iat_min <= 5985.00
+|   |   |   |   |--- weights: [45.00, 0.00, 0.00] class: benign
+|   |   |   |--- flow_iat_min >  5985.00
+|   |   |   |   |--- weights: [0.00, 0.00, 245.00] class: udpflood
+|   |--- fwd_pkt_len_std >  0.22
+|   |   |--- weights: [0.00, 0.00, 1222.00] class: udpflood
+|--- fwd_seg_size_min >  14.00
+|   |--- init_fwd_win_byts <= 36553.50
+|   |   |--- weights: [17.00, 1490.00, 0.00] class: tcp_flood
+|   |--- init_fwd_win_byts >  36553.50
+|   |   |--- weights: [581.00, 0.00, 0.00] class: benign

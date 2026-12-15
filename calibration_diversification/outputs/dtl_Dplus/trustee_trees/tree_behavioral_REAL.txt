@@ -1,0 +1,16 @@
+|--- bwd_header_len <= 14.00
+|   |--- weights: [1.00, 0.00, 1549.00] class: udpflood
+|--- bwd_header_len >  14.00
+|   |--- fwd_pkt_len_min <= 346.50
+|   |   |--- bwd_iat_min <= 86.50
+|   |   |   |--- weights: [1432.00, 3.00, 0.00] class: benign
+|   |   |--- bwd_iat_min >  86.50
+|   |   |   |--- pkt_size_avg <= 171.36
+|   |   |   |   |--- weights: [109.00, 0.00, 0.00] class: benign
+|   |   |   |--- pkt_size_avg >  171.36
+|   |   |   |   |--- pkt_len_var <= 60400.10
+|   |   |   |   |   |--- weights: [0.00, 111.00, 0.00] class: tcp_flood
+|   |   |   |   |--- pkt_len_var >  60400.10
+|   |   |   |   |   |--- weights: [38.00, 0.00, 0.00] class: benign
+|   |--- fwd_pkt_len_min >  346.50
+|   |   |--- weights: [25.00, 1436.00, 0.00] class: tcp_flood

@@ -1,0 +1,9 @@
+profile,cls,packet size (B),packet size (B) inside,packets per flow,packets per flow inside,gap within flow (s),gap within flow (s) inside,same as calibrated
+var_tcp_large_1to2_none,TCP flood,390-390,True,1-2,True,0.3-45,True,
+var_tcp_large_3to5_none,TCP flood,390-390,True,3-5,True,0.3-45,True,dtl_attack_ackflood
+var_tcp_zero_1to2_none,TCP flood,52-52,True,1-2,True,0.008-0.18,True,
+var_udp_large_none_slow,UDP flood,299.9-400.1,True,1-6,True,5-18,True,
+var_udp_size_hi_none_fast,UDP flood,292.1-431.9,True,1-6,True,0.4-4.5,True,
+var_udp_size_lo_none_fast,UDP flood,14-152,True,1-6,True,0.4-4.5,True,
+var_udp_size_mid_none_fast,UDP flood,152.1-291.9,True,1-6,True,0.4-4.5,True,
+var_udp_small_none_slow,UDP flood,12-16,True,1-6,True,5-18,True,

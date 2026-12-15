@@ -1,0 +1,5 @@
+feature_set,domain,n_feat,fidelity,fidelity_ci,top1,top1_ci,top3,top3_ci,ceilF1,ceilF1_ci,top1_modal,top3_features
+behavioral,REAL,66,1.0,0.0,0.51,0.004,0.962,0.007,0.992,0.0,bwd_header_len,"bwd_header_len, fwd_pkt_len_min, bwd_iat_min"
+behavioral,SIM,66,1.0,0.0,0.361,0.008,0.842,0.007,0.978,0.0,protocol,"protocol, flow_iat_min, fwd_pkt_len_std"
+all,REAL,79,1.0,0.0,0.95,0.113,1.0,0.0,1.0,0.0,dst_port,"dst_port, src_port, protocol"
+all,SIM,79,1.0,0.0,0.349,0.007,0.821,0.005,0.971,0.0,fwd_seg_size_min,"fwd_seg_size_min, init_fwd_win_byts, fwd_pkt_len_std"

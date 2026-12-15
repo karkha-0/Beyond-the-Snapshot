@@ -1,0 +1,5 @@
+feature_set,domain,n_feat,fidelity,fidelity_ci,top1,top1_ci,top3,top3_ci,ceilF1,ceilF1_ci,top1_modal,top3_features
+behavioral,REAL,32,0.982,0.001,0.34,0.044,0.753,0.05,0.886,0.0,AckDat,"AckDat, sMeanPktSz, udp"
+behavioral,SIM,32,0.997,0.0,0.229,0.004,0.619,0.011,0.928,0.0,tcp,"tcp, AckDat, sMeanPktSz"
+all,REAL,91,0.999,0.0,0.431,0.004,0.8,0.005,0.958,0.0,SrcWin,"SrcWin, Offset, TcpRtt"
+all,SIM,91,0.997,0.0,0.505,0.004,0.866,0.011,0.779,0.0,SrcWin,"SrcWin, FIN, sMeanPktSz"
